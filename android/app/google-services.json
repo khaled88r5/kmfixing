@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "455976516182",
+    "project_id": "kmfixing",
+    "storage_bucket": "kmfixing.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:455976516182:android:f6d363124803f647f159f7",
+        "android_client_info": {
+          "package_name": "com.example.kmfixing"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQoi24YP5hmW2nX-VVPnDvmtgbVrE82pM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

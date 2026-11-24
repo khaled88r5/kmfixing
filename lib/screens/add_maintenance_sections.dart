@@ -1,0 +1,172 @@
+import 'package:flutter/material.dart';
+
+class MaintenanceReminderSection extends StatelessWidget {
+  final bool kmReminderEnabled;
+  final bool dateReminderEnabled;
+  final String dateReminderUnit;
+  final TextEditingController kmReminderController;
+  final TextEditingController dateReminderController;
+  final ValueChanged<bool> onKmReminderToggle;
+  final ValueChanged<bool> onDateReminderToggle;
+  final ValueChanged<String?> onDateReminderUnitChanged;
+
+  const MaintenanceReminderSection({
+    super.key,
+    required this.kmReminderEnabled,
+    required this.dateReminderEnabled,
+    required this.dateReminderUnit,
+    required this.kmReminderController,
+    required this.dateReminderController,
+    required this.onKmReminderToggle,
+    required this.onDateReminderToggle,
+    required this.onDateReminderUnitChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text(
+          'Maintenance Reminders',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.straighten, color: Colors.blue),
+                    const SizedBox(width: 8),
+                    const Text(
+                      'KM-based Reminder',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const Spacer(),
+                    Switch(
+                      value: kmReminderEnabled,
+                      onChanged: onKmReminderToggle,
+                    ),
+                  ],
+                ),
+                if (kmReminderEnabled) ...[
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: kmReminderController,
+                    decoration: const InputDecoration(
+                      labelText: 'Remind every (km)',
+                      border: OutlineInputBorder(),
+                      hintText: 'e.g., 5000',
+                    ),
+                    keyboardType: TextInputType.number,
+                    validator: (value) {
+                      if (kmReminderEnabled &&
+                          (value == null || value.isEmpty)) {
+                        return 'Please enter km interval';
+                      }
+                      if (kmReminderEnabled &&
+                          double.tryParse(value ?? '') == null) {
+                        return 'Please enter a valid number';
+                      }
+                      return null;
+                    },
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.calendar_today, color: Colors.green),
+                    const SizedBox(width: 8),
+                    const Text(
+                      'Date-based Reminder',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const Spacer(),
+                    Switch(
+                      value: dateReminderEnabled,
+                      onChanged: onDateReminderToggle,
+                    ),
+                  ],
+                ),
+                if (dateReminderEnabled) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextFormField(
+                          controller: dateReminderController,
+                          decoration: const InputDecoration(
+                            labelText: 'Remind every',
+                            border: OutlineInputBorder(),
+                            hintText: 'e.g., 6',
+                          ),
+                          keyboardType: TextInputType.number,
+                          validator: (value) {
+                            if (dateReminderEnabled &&
+                                (value == null || value.isEmpty)) {
+                              return 'Please enter interval';
+                            }
+                            if (dateReminderEnabled &&
+                                int.tryParse(value ?? '') == null) {
+                              return 'Please enter a valid number';
+                            }
+                            return null;
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: DropdownButtonFormField<String>(
+                          value: dateReminderUnit,
+                          decoration: const InputDecoration(
+                            labelText: 'Unit',
+                            border: OutlineInputBorder(),
+                          ),
+                          items: const [
+                            DropdownMenuItem(
+                              value: 'day',
+                              child: Text('Day(s)'),
+                            ),
+                            DropdownMenuItem(
+                              value: 'month',
+                              child: Text('Month(s)'),
+                            ),
+                            DropdownMenuItem(
+                              value: 'year',
+                              child: Text('Year(s)'),
+                            ),
+                          ],
+                          onChanged: onDateReminderUnitChanged,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
