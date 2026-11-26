@@ -69,3 +69,8 @@ Location permissions (fine, coarse, background) are declared in the Android mani
 - Automated tests
 - Export of trips and maintenance history
 - UI polish
+
+
+## Preview
+
+Screenshots and a short write-up: https://mostaql.com/portfolio/3945701-km-fixing-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%AA%D8%AA%D8%A8%D8%B9-%D8%B1%D8%AD%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%88%D8%B3%D8%AC%D9%84-%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9
