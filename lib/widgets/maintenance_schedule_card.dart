@@ -92,7 +92,7 @@ class MaintenanceScheduleCard extends StatelessWidget {
       statusColor = Colors.orange;
       statusText = 'Due soon';
     } else if (daysUntil <= 30) {
-      statusColor = Colors.blue;
+      statusColor = const Color(0xFFFF7A00);
       statusText = 'Upcoming';
     } else {
       statusColor = Colors.green;
