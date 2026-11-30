@@ -118,7 +118,8 @@ class FirebaseService {
         .snapshots()
         .map((snapshot) {
           return snapshot.docs
-              .map((doc) => Trip.fromMap(doc.data(), doc.id))
+              .map((doc) => Trip.tryFromMap(doc.data(), doc.id))
+              .whereType<Trip>()
               .toList();
         });
   }
@@ -131,7 +132,8 @@ class FirebaseService {
         .snapshots()
         .map((snapshot) {
           return snapshot.docs
-              .map((doc) => Trip.fromMap(doc.data(), doc.id))
+              .map((doc) => Trip.tryFromMap(doc.data(), doc.id))
+              .whereType<Trip>()
               .toList();
         });
   }
@@ -147,7 +149,7 @@ class FirebaseService {
 
       if (querySnapshot.docs.isNotEmpty) {
         final doc = querySnapshot.docs.first;
-        return Trip.fromMap(doc.data(), doc.id);
+        return Trip.tryFromMap(doc.data(), doc.id);
       }
       return null;
     } catch (e) {
