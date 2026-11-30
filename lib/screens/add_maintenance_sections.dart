@@ -40,7 +40,7 @@ class MaintenanceReminderSection extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.straighten, color: Colors.blue),
+                    const Icon(Icons.straighten, color: const Color(0xFFFF7A00)),
                     const SizedBox(width: 8),
                     const Text(
                       'KM-based Reminder',
