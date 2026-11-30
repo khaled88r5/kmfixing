@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/trip.dart';
@@ -30,6 +31,7 @@ class DashboardHeaderControls extends StatelessWidget {
       child: Column(
         children: [
           const SpeedMeter(),
+          if (kDebugMode) ...[
           const SizedBox(height: 16),
           ElevatedButton.icon(
             onPressed: onGpsTest,
@@ -76,6 +78,7 @@ class DashboardHeaderControls extends StatelessWidget {
               ),
             ),
           ),
+          ],
         ],
       ),
     );
@@ -205,7 +208,7 @@ class TrackingSectionCard extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           provider.isMonitoring
-                              ? 'Auto-start: >5 km/h - Auto-stop: 0 km/h for 2 min'
+                              ? 'A trip starts when you move and ends when you stop (set the stop time in Settings)'
                               : 'Select a vehicle to start monitoring',
                           style: TextStyle(
                             fontSize: 12,
