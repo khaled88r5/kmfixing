@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:location/location.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/trip.dart';
 import 'background_location_service_v2.dart';
 import 'wake_lock_service.dart';
@@ -44,7 +45,35 @@ class LocationService {
   // Every leg is its own trip: a trip ends after the car has been stopped
   // (or crawling under 5 km/h) for this long, and the next movement starts a
   // fresh trip.
-  static const Duration _stopAfter = Duration(seconds: 90);
+  static const String stopAfterPrefKey = 'trip_stop_after_seconds';
+  static const int defaultStopAfterSeconds = 90;
+  Duration _stopAfter = const Duration(seconds: defaultStopAfterSeconds);
+  int get stopAfterSeconds => _stopAfter.inSeconds;
+
+  /// Loads the user's "end trip after being stopped for" setting.
+  Future<void> loadSettings() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final seconds = prefs.getInt(stopAfterPrefKey);
+      if (seconds != null && seconds >= 15 && seconds <= 3600) {
+        _stopAfter = Duration(seconds: seconds);
+      }
+    } catch (_) {
+      // Keep the default.
+    }
+  }
+
+  /// Saves how long the car must stay stopped before the trip ends.
+  Future<void> setStopAfterSeconds(int seconds) async {
+    final value = seconds.clamp(15, 3600);
+    _stopAfter = Duration(seconds: value);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(stopAfterPrefKey, value);
+    } catch (_) {
+      // The new value still applies for this session.
+    }
+  }
   static const double _minTripKm = 0.05; // shorter "trips" are GPS noise
   static const double _movingKmh = 5.0;
   DateTime? _lastMovingTime;
@@ -95,6 +124,7 @@ class LocationService {
   // Initialize the location service
   Future<bool> initialize() async {
     try {
+      await loadSettings();
       // Check if location services are enabled
       bool serviceEnabled = await _location.serviceEnabled();
       if (!serviceEnabled) {
