@@ -177,13 +177,18 @@ class LocationService {
   // Enable background tracking
   Future<bool> enableBackgroundTracking() async {
     try {
-      // Check background location permission
-      bool hasPermission = await _backgroundService.checkServiceStatus();
-      if (!hasPermission) {
-        hasPermission = await _backgroundService.checkServiceStatus();
-        if (!hasPermission) {
-          return false;
-        }
+      // Check real location permission (and service) before enabling
+      var permission = await _location.hasPermission();
+      if (permission == PermissionStatus.denied) {
+        permission = await _location.requestPermission();
+      }
+      if (permission != PermissionStatus.granted &&
+          permission != PermissionStatus.grantedLimited) {
+        return false;
+      }
+      if (!await _location.serviceEnabled() &&
+          !await _location.requestService()) {
+        return false;
       }
 
       _isBackgroundTrackingEnabled = true;
