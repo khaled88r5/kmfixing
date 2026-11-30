@@ -540,18 +540,19 @@ class AppProvider with ChangeNotifier {
 
   Future<void> stopTracking() async {
     try {
-      final trip = _locationService.currentTrip;
+      // The location service ends the current leg and emits the completed
+      // trip once; the trip-update listener saves it (no double save).
       await _locationService.stopTracking();
-
-      // Save trip if it exists and has distance
-      if (trip != null && trip.distance > 0) {
-        await _saveTripToFirebase(trip);
-      }
-
       notifyListeners();
     } catch (e) {
       _setError('Failed to stop tracking: $e');
     }
+  }
+
+  // Throw away the current trip without saving it.
+  void discardCurrentTrip() {
+    _locationService.handleMotionDetectionResponse(false);
+    notifyListeners();
   }
 
   // Stop monitoring (completely stop location services)
