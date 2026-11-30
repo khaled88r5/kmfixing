@@ -210,7 +210,7 @@ class MaintenanceScheduleWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '\$${event.cost.toStringAsFixed(0)}',
+                '${event.cost.toStringAsFixed(0)} EGP',
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
