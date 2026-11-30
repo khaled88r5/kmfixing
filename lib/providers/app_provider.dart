@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../models/vehicle.dart';
 import '../models/trip.dart';
 import '../models/maintenance_event.dart';
+import '../models/maintenance_type.dart';
 import '../services/firebase_service.dart';
 import '../services/location_service.dart';
 import '../services/maintenance_reminder_service.dart';
@@ -276,11 +277,54 @@ class AppProvider with ChangeNotifier {
       // Select the newly added vehicle (with ID) and load its data
       final created = vehicle.copyWith(id: newId);
       _selectedVehicle = created;
+      await _addStarterServices(created);
       _loadVehicleData(created);
 
       _setLoading(false);
     } catch (e) {
       _setError('Failed to add vehicle: $e');
+    }
+  }
+
+  // Starter service schedule for a new vehicle: typical km intervals and
+  // rough EGP costs (estimates the user can edit). Assumes the services were
+  // last done at the odometer the vehicle was added with.
+  Future<void> _addStarterServices(Vehicle v) async {
+    final now = DateTime.now();
+    final starters = <List<dynamic>>[
+      [MaintenanceType.oilChange, 'Engine Oil & Filter', 10000.0, 1200.0],
+      [MaintenanceType.tireRotation, 'Tire Rotation & Balance', 10000.0, 300.0],
+      [MaintenanceType.airFilterChange, 'Air Filter', 20000.0, 400.0],
+      [MaintenanceType.brakePadReplacement, 'Front Brake Pads', 40000.0, 2500.0],
+      [MaintenanceType.brakeFluidChange, 'Brake Fluid', 40000.0, 500.0],
+      [MaintenanceType.coolantChange, 'Coolant', 40000.0, 600.0],
+      [MaintenanceType.sparkPlugReplacement, 'Spark Plugs', 40000.0, 900.0],
+      [MaintenanceType.transmissionFluidChange, 'Transmission Fluid', 60000.0, 2500.0],
+    ];
+    for (final s in starters) {
+      try {
+        await _firebaseService.addMaintenanceEvent(
+          MaintenanceEvent(
+            id: '',
+            vehicleId: v.id,
+            userId: v.userId,
+            type: s[0] as MaintenanceType,
+            title: s[1] as String,
+            description: 'Starter schedule item',
+            kilometersAtService: v.startKilometers,
+            serviceDate: now,
+            cost: s[3] as double,
+            serviceProvider: '',
+            attachments: const [],
+            createdAt: now,
+            updatedAt: now,
+            kmReminderEnabled: true,
+            kmReminderInterval: s[2] as double,
+          ),
+        );
+      } catch (_) {
+        // Starter items are optional; ignore failures.
+      }
     }
   }
 
