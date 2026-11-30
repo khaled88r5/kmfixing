@@ -85,7 +85,7 @@ class _AppBootstrapState extends State<AppBootstrap>
       title: 'Car Maintenance Tracker',
       theme: _buildTheme(Brightness.light),
       darkTheme: _buildTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.dark,
       debugShowCheckedModeBanner: false,
       home: home,
       routes: {
@@ -116,13 +116,33 @@ class _AppBootstrapState extends State<AppBootstrap>
   }
 }
 
+/// Service-status colors used across the app.
+class KmColors {
+  static const ok = Color(0xFF22C55E);
+  static const soon = Color(0xFFF5B301);
+  static const overdue = Color(0xFFEF4444);
+}
+
 /// Shared Material 3 theme: automotive blue/teal palette, rounded cards,
 /// filled inputs and 48dp+ touch targets (light and dark).
 ThemeData _buildTheme(Brightness brightness) {
+  final dark = brightness == Brightness.dark;
+  // "Garage" look: near-black graphite surfaces with a signal-orange accent.
+  // Service status uses green / amber / red (see KmColors).
   final scheme = ColorScheme.fromSeed(
-    seedColor: const Color(0xFF1565C0),
-    secondary: const Color(0xFF00897B),
+    seedColor: const Color(0xFFFF7A00),
     brightness: brightness,
+  ).copyWith(
+    primary: const Color(0xFFFF7A00),
+    onPrimary: Colors.black,
+    secondary: const Color(0xFF22C55E),
+    surface: dark ? const Color(0xFF0D1014) : const Color(0xFFF6F4F1),
+    surfaceContainerLow: dark ? const Color(0xFF161A20) : Colors.white,
+    surfaceContainerHighest:
+        dark ? const Color(0xFF232830) : const Color(0xFFE9E5E0),
+    primaryContainer: dark ? const Color(0xFF3A2208) : const Color(0xFFFFE0C2),
+    onPrimaryContainer: dark ? const Color(0xFFFFB066) : const Color(0xFF5C2E00),
+    outlineVariant: dark ? const Color(0xFF2B313A) : const Color(0xFFDDD8D2),
   );
   final radius = BorderRadius.circular(14);
   return ThemeData(
