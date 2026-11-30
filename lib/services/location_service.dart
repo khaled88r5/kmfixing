@@ -32,6 +32,15 @@ class LocationService {
   Timer? _autoStopTimer;
   double _currentSpeed = 0.0;
 
+  // Last accepted GPS point of the active trip (used to add up real road
+  // distance segment by segment instead of measuring a straight line).
+  double? _lastTripLat;
+  double? _lastTripLon;
+  DateTime? _lastTripPointTime;
+  static const double _maxAccuracyMeters = 30.0; // ignore weak GPS fixes
+  static const double _minSegmentKm = 0.004; // ignore jitter under 4 m
+  static const double _maxSpeedKmh = 250.0; // ignore impossible jumps
+
   // Motion detection confirmation variables
   bool _motionConfirmationPending = false;
   DateTime? _lastMotionDenialTime;
@@ -100,8 +109,8 @@ class LocationService {
       // Set location settings
       await _location.changeSettings(
         accuracy: LocationAccuracy.high,
-        interval: 1000, // 1 second
-        distanceFilter: 0, // 0 meters
+        interval: 2000, // 2 seconds (saves battery)
+        distanceFilter: 3, // 3 meters (less GPS jitter)
       );
 
       return true;
@@ -223,16 +232,38 @@ class LocationService {
         updatedAt: now,
       );
 
-      // Calculate distance if we have both start and end positions
-      if (locationData.latitude != null && locationData.longitude != null) {
-        final distance = _calculateDistance(
-          trip.startLatitude,
-          trip.startLongitude,
-          locationData.latitude!,
-          locationData.longitude!,
-        );
-
-        _currentTrip = _currentTrip!.copyWith(distance: distance);
+      // Add the distance since the last accepted point (cumulative distance).
+      final lat = locationData.latitude;
+      final lon = locationData.longitude;
+      if (lat != null && lon != null) {
+        final accuracy = locationData.accuracy;
+        final goodFix = accuracy == null || accuracy <= _maxAccuracyMeters;
+        if (_lastTripLat == null || _lastTripLon == null) {
+          if (goodFix) {
+            _lastTripLat = lat;
+            _lastTripLon = lon;
+            _lastTripPointTime = now;
+          }
+        } else if (goodFix) {
+          final segment = _calculateDistance(
+            _lastTripLat!,
+            _lastTripLon!,
+            lat,
+            lon,
+          );
+          final hours =
+              now.difference(_lastTripPointTime ?? now).inMilliseconds /
+              3600000.0;
+          final plausible = hours <= 0 || (segment / hours) <= _maxSpeedKmh;
+          if (segment >= _minSegmentKm && plausible && _currentSpeed > 0) {
+            _currentTrip = _currentTrip!.copyWith(
+              distance: _currentTrip!.distance + segment,
+            );
+            _lastTripLat = lat;
+            _lastTripLon = lon;
+            _lastTripPointTime = now;
+          }
+        }
       }
 
       // Update speed statistics
@@ -276,7 +307,7 @@ class LocationService {
             math.sin(_degreesToRadians(lat2)) *
             math.sin(dLon / 2) *
             math.sin(dLon / 2);
-    final double c = 2 * math.atan(math.sqrt(a) / math.sqrt(1 - a));
+    final double c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
 
     return earthRadius * c;
   }
@@ -410,6 +441,9 @@ class LocationService {
 
       // Create new trip
       final now = DateTime.now();
+      _lastTripLat = _lastLocationData?.latitude;
+      _lastTripLon = _lastLocationData?.longitude;
+      _lastTripPointTime = now;
       _currentTrip = Trip(
         id: '',
         vehicleId: _currentVehicleId!,
@@ -493,6 +527,9 @@ class LocationService {
 
       // Create new trip
       final now = DateTime.now();
+      _lastTripLat = _lastLocationData?.latitude;
+      _lastTripLon = _lastLocationData?.longitude;
+      _lastTripPointTime = now;
       _currentTrip = Trip(
         id: '',
         vehicleId: vehicleId,
