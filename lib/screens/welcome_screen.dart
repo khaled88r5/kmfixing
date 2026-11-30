@@ -127,194 +127,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
       await provider.addVehicle(vehicle);
 
-      // Create comprehensive default maintenance schedule
-      final now = DateTime.now();
-      final defaultMaintenanceEvents = [
-        // 1. Oil Change (High Priority)
-        MaintenanceEvent(
-          id: '',
-          vehicleId: '', // Will be set by Firebase
-          userId: provider.currentUser!.uid,
-          type: MaintenanceType.oilChange,
-          title: 'Oil Change',
-          description:
-              'Regular engine oil change to maintain engine performance and longevity',
-          kilometersAtService: kilometers + 5000,
-          serviceDate: now.add(const Duration(days: 30)),
-          cost: 50.0,
-          serviceProvider: 'Local Garage',
-          attachments: [],
-          createdAt: now,
-          updatedAt: now,
-        ),
-
-        // 2. Brake Pad Replacement (High Priority)
-        MaintenanceEvent(
-          id: '',
-          vehicleId: '', // Will be set by Firebase
-          userId: provider.currentUser!.uid,
-          type: MaintenanceType.brakePadReplacement,
-          title: 'Brake Pad Replacement',
-          description:
-              'Brake pad replacement for optimal braking performance and safety',
-          kilometersAtService: kilometers + 40000,
-          serviceDate: now.add(const Duration(days: 240)),
-          cost: 200.0,
-          serviceProvider: 'Local Garage',
-          attachments: [],
-          createdAt: now,
-          updatedAt: now,
-        ),
-
-        // 3. Air Filter Replacement (Medium Priority)
-        MaintenanceEvent(
-          id: '',
-          vehicleId: '', // Will be set by Firebase
-          userId: provider.currentUser!.uid,
-          type: MaintenanceType.airFilterChange,
-          title: 'Air Filter Replacement',
-          description:
-              'Engine air filter replacement to ensure clean air intake',
-          kilometersAtService: kilometers + 15000,
-          serviceDate: now.add(const Duration(days: 90)),
-          cost: 30.0,
-          serviceProvider: 'Local Garage',
-          attachments: [],
-          createdAt: now,
-          updatedAt: now,
-        ),
-
-        // 4. Tire Rotation (Low Priority)
-        MaintenanceEvent(
-          id: '',
-          vehicleId: '', // Will be set by Firebase
-          userId: provider.currentUser!.uid,
-          type: MaintenanceType.tireRotation,
-          title: 'Tire Rotation',
-          description:
-              'Tire rotation to ensure even tire wear and extend tire life',
-          kilometersAtService: kilometers + 10000,
-          serviceDate: now.add(const Duration(days: 60)),
-          cost: 25.0,
-          serviceProvider: 'Local Garage',
-          attachments: [],
-          createdAt: now,
-          updatedAt: now,
-        ),
-
-        // 5. Brake Fluid Change (Medium Priority)
-        MaintenanceEvent(
-          id: '',
-          vehicleId: '', // Will be set by Firebase
-          userId: provider.currentUser!.uid,
-          type: MaintenanceType.brakeFluidChange,
-          title: 'Brake Fluid Change',
-          description:
-              'Brake fluid change to maintain braking system performance',
-          kilometersAtService: kilometers + 20000,
-          serviceDate: now.add(const Duration(days: 120)),
-          cost: 80.0,
-          serviceProvider: 'Local Garage',
-          attachments: [],
-          createdAt: now,
-          updatedAt: now,
-        ),
-
-        // 6. Fuel Filter Replacement (Medium Priority)
-        MaintenanceEvent(
-          id: '',
-          vehicleId: '', // Will be set by Firebase
-          userId: provider.currentUser!.uid,
-          type: MaintenanceType.fuelFilterChange,
-          title: 'Fuel Filter Replacement',
-          description:
-              'Fuel filter replacement to maintain fuel system cleanliness',
-          kilometersAtService: kilometers + 30000,
-          serviceDate: now.add(const Duration(days: 180)),
-          cost: 40.0,
-          serviceProvider: 'Local Garage',
-          attachments: [],
-          createdAt: now,
-          updatedAt: now,
-        ),
-
-        // 7. Timing Belt Replacement (High Priority)
-        MaintenanceEvent(
-          id: '',
-          vehicleId: '', // Will be set by Firebase
-          userId: provider.currentUser!.uid,
-          type: MaintenanceType.custom,
-          title: 'Timing Belt Replacement',
-          description: 'Timing belt replacement to prevent engine damage',
-          kilometersAtService: kilometers + 60000,
-          serviceDate: now.add(const Duration(days: 365)),
-          cost: 500.0,
-          serviceProvider: 'Local Garage',
-          attachments: [],
-          createdAt: now,
-          updatedAt: now,
-        ),
-
-        // 8. Transmission Fluid Change (Medium Priority)
-        MaintenanceEvent(
-          id: '',
-          vehicleId: '', // Will be set by Firebase
-          userId: provider.currentUser!.uid,
-          type: MaintenanceType.transmissionFluidChange,
-          title: 'Transmission Fluid Change',
-          description:
-              'Transmission fluid change to maintain transmission performance',
-          kilometersAtService: kilometers + 50000,
-          serviceDate: now.add(const Duration(days: 300)),
-          cost: 150.0,
-          serviceProvider: 'Local Garage',
-          attachments: [],
-          createdAt: now,
-          updatedAt: now,
-        ),
-
-        // 9. Coolant Change (Low Priority)
-        MaintenanceEvent(
-          id: '',
-          vehicleId: '', // Will be set by Firebase
-          userId: provider.currentUser!.uid,
-          type: MaintenanceType.coolantChange,
-          title: 'Coolant Change',
-          description: 'Coolant change to maintain engine cooling system',
-          kilometersAtService: kilometers + 40000,
-          serviceDate: now.add(const Duration(days: 240)),
-          cost: 100.0,
-          serviceProvider: 'Local Garage',
-          attachments: [],
-          createdAt: now,
-          updatedAt: now,
-        ),
-
-        // 10. Spark Plug Replacement (Low Priority)
-        MaintenanceEvent(
-          id: '',
-          vehicleId: '', // Will be set by Firebase
-          userId: provider.currentUser!.uid,
-          type: MaintenanceType.sparkPlugReplacement,
-          title: 'Spark Plug Replacement',
-          description:
-              'Spark plug replacement to maintain engine ignition system',
-          kilometersAtService: kilometers + 60000,
-          serviceDate: now.add(const Duration(days: 365)),
-          cost: 120.0,
-          serviceProvider: 'Local Garage',
-          attachments: [],
-          createdAt: now,
-          updatedAt: now,
-        ),
-      ];
-
-      // Add all default maintenance events
-      for (final event in defaultMaintenanceEvents) {
-        if (!mounted) return;
-        await provider.addMaintenanceEvent(event);
-      }
-
+      // Starter service schedule is created by AppProvider.addVehicle.
       if (mounted) {
         Navigator.of(context).pushReplacementNamed('/main');
       }
@@ -333,16 +146,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsets.all(24.0),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: constraints.maxHeight - 48,
-              ),
-              child: IntrinsicHeight(
-                child: Form(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -392,9 +198,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   child: const Text('Skip for now'),
                 ),
               ],
-            ),
-          ),
-              ),
             ),
           ),
         ),
