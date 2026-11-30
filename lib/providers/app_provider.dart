@@ -28,6 +28,8 @@ class AppProvider with ChangeNotifier {
   // Stream subscriptions
   StreamSubscription<Trip>? _tripUpdateSubscription;
   StreamSubscription<double>? _speedUpdateSubscription;
+  StreamSubscription<User?>? _authSubscription;
+  final List<StreamSubscription<dynamic>> _dataSubscriptions = [];
 
   // Getters
   User? get currentUser => _currentUser;
@@ -60,11 +62,28 @@ class AppProvider with ChangeNotifier {
       // Setup trip updates listener
       _setupTripUpdates();
 
-      // Load user data if authenticated
-      _currentUser = _firebaseService.currentUser;
-      if (_currentUser != null) {
-        _loadUserData();
-      }
+      // Follow the sign-in state. The first event is the current user, so this
+      // also loads the data on app start. Without this listener the UI never
+      // moved past "Get Started" after signing in.
+      _authSubscription?.cancel();
+      _authSubscription = _firebaseService.authStateChanges.listen((user) {
+        final changed = _currentUser?.uid != user?.uid;
+        _currentUser = user;
+        if (changed) {
+          for (final sub in _dataSubscriptions) {
+            sub.cancel();
+          }
+          _dataSubscriptions.clear();
+          _vehicles = [];
+          _trips = [];
+          _maintenanceEvents = [];
+          _selectedVehicle = null;
+          if (user != null) {
+            _loadUserData();
+          }
+        }
+        notifyListeners();
+      });
     } catch (e) {
       _setError('Failed to initialize: $e');
     }
@@ -76,30 +95,30 @@ class AppProvider with ChangeNotifier {
 
     try {
       // Load vehicles
-      _firebaseService.getVehicles(_currentUser!.uid).listen((vehicles) {
+      _dataSubscriptions.add(_firebaseService.getVehicles(_currentUser!.uid).listen((vehicles) {
         _vehicles.clear();
         _vehicles.addAll(vehicles);
         if (_vehicles.isNotEmpty && _selectedVehicle == null) {
           _selectedVehicle = _vehicles.first;
         }
         notifyListeners();
-      });
+      }));
 
       // Load trips
-      _firebaseService.getTrips(_currentUser!.uid).listen((trips) {
+      _dataSubscriptions.add(_firebaseService.getTrips(_currentUser!.uid).listen((trips) {
         _trips.clear();
         _trips.addAll(trips);
         notifyListeners();
-      });
+      }));
 
       // Load maintenance events
-      _firebaseService.getMaintenanceEvents(_currentUser!.uid).listen((
+      _dataSubscriptions.add(_firebaseService.getMaintenanceEvents(_currentUser!.uid).listen((
         maintenanceEvents,
       ) {
         _maintenanceEvents.clear();
         _maintenanceEvents.addAll(maintenanceEvents);
         notifyListeners();
-      });
+      }));
     } catch (e) {
       _setError('Failed to load user data: $e');
     }
@@ -228,10 +247,12 @@ class AppProvider with ChangeNotifier {
     try {
       _setLoading(true);
       final result = await _firebaseService.signInAnonymously();
-      if (result != null) {
-      } else {}
+      if (result == null) {
+        _setError('Sign in failed. Please try again.');
+      }
       _setLoading(false);
     } catch (e) {
+      _setLoading(false);
       _setError('Failed to sign in: $e');
     }
   }
@@ -716,6 +737,10 @@ class AppProvider with ChangeNotifier {
   // Dispose method to clean up resources
   @override
   void dispose() {
+    _authSubscription?.cancel();
+    for (final sub in _dataSubscriptions) {
+      sub.cancel();
+    }
     _tripUpdateSubscription?.cancel();
     _speedUpdateSubscription?.cancel();
     _locationService.dispose();
