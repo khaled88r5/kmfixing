@@ -151,7 +151,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   void _handleMotionDenial() {
     final provider = Provider.of<AppProvider>(context, listen: false);
-    provider.stopTracking();
+    provider.discardCurrentTrip();
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
