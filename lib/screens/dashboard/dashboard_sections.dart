@@ -137,7 +137,7 @@ class VehicleSelectionCard extends StatelessWidget {
                   ),
                   if (v != null)
                     Text(
-                      '${v.currentKilometers.toStringAsFixed(0)} km',
+                      '${v.calculateCurrentKilometers(provider.trips.where((t) => t.vehicleId == v.id).toList()).toStringAsFixed(0)} km',
                       style: TextStyle(
                         color: scheme.onSurface.withValues(alpha: 0.7),
                       ),
