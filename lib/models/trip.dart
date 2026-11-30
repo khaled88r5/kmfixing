@@ -37,36 +37,44 @@ class Trip {
     required this.updatedAt,
   });
 
+  /// Builds a trip from a Firestore map, or returns null when the record has
+  /// no valid start time (corrupt/partial documents are skipped instead of
+  /// being shown with a made-up "now" time).
+  static Trip? tryFromMap(Map<String, dynamic> map, String id) {
+    try {
+      final start = map['startTime'];
+      if (start is! Timestamp) return null;
+      return Trip.fromMap(map, id);
+    } catch (_) {
+      return null;
+    }
+  }
+
   factory Trip.fromMap(Map<String, dynamic> map, String id) {
+    DateTime? date(dynamic v) => v is Timestamp ? v.toDate() : null;
+    final start = date(map['startTime']);
+    if (start == null) {
+      throw FormatException('Trip $id has no valid startTime');
+    }
+    double num0(dynamic v) => v is num ? v.toDouble() : 0.0;
+    double? numOrNull(dynamic v) => v is num ? v.toDouble() : null;
     return Trip(
       id: id,
-      vehicleId: map['vehicleId'] ?? '',
-      userId: map['userId'] ?? '',
-      startTime: map['startTime'] != null
-          ? (map['startTime'] as dynamic).toDate()
-          : DateTime.now(),
-      endTime: map['endTime'] != null
-          ? (map['endTime'] as dynamic).toDate()
-          : null,
-      startLatitude: (map['startLatitude'] ?? 0).toDouble(),
-      startLongitude: (map['startLongitude'] ?? 0).toDouble(),
-      endLatitude: map['endLatitude'] != null
-          ? (map['endLatitude'] as num).toDouble()
-          : null,
-      endLongitude: map['endLongitude'] != null
-          ? (map['endLongitude'] as num).toDouble()
-          : null,
-      distance: (map['distance'] ?? 0).toDouble(),
-      averageSpeed: (map['averageSpeed'] ?? 0).toDouble(),
-      maxSpeed: (map['maxSpeed'] ?? 0).toDouble(),
-      duration: map['duration'] ?? 0,
-      isActive: map['isActive'] ?? false,
-      createdAt: map['createdAt'] != null
-          ? (map['createdAt'] as dynamic).toDate()
-          : DateTime.now(),
-      updatedAt: map['updatedAt'] != null
-          ? (map['updatedAt'] as dynamic).toDate()
-          : DateTime.now(),
+      vehicleId: map['vehicleId'] as String? ?? '',
+      userId: map['userId'] as String? ?? '',
+      startTime: start,
+      endTime: date(map['endTime']),
+      startLatitude: num0(map['startLatitude']),
+      startLongitude: num0(map['startLongitude']),
+      endLatitude: numOrNull(map['endLatitude']),
+      endLongitude: numOrNull(map['endLongitude']),
+      distance: num0(map['distance']),
+      averageSpeed: num0(map['averageSpeed']),
+      maxSpeed: num0(map['maxSpeed']),
+      duration: (map['duration'] as num?)?.toInt() ?? 0,
+      isActive: map['isActive'] as bool? ?? false,
+      createdAt: date(map['createdAt']) ?? start,
+      updatedAt: date(map['updatedAt']) ?? start,
     );
   }
 
