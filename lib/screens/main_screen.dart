@@ -26,10 +26,9 @@ class _MainScreenState extends State<MainScreen> {
 
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Car Maintenance Tracker'),
-            backgroundColor: Colors.blue[800],
-            foregroundColor: Colors.white,
-            elevation: 2,
+            title: Text(
+              const ['Dashboard', 'My Vehicles', 'Trips', 'Maintenance'][_currentIndex],
+            ),
             actions: [
               IconButton(
                 tooltip: 'Settings',
