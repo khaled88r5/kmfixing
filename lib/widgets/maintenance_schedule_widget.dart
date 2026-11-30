@@ -49,7 +49,7 @@ class MaintenanceScheduleWidget extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.schedule, color: Colors.blue),
+                  const Icon(Icons.schedule, color: const Color(0xFFFF7A00)),
                   const SizedBox(width: 8),
                   const Text(
                     'Maintenance Schedule',
@@ -71,7 +71,7 @@ class MaintenanceScheduleWidget extends StatelessWidget {
                 Center(
                   child: Text(
                     '+${maintenanceEvents.length - 5} more items',
-                    style: const TextStyle(color: Colors.blue, fontSize: 12),
+                    style: const TextStyle(color: const Color(0xFFFF7A00), fontSize: 12),
                   ),
                 ),
               ],
