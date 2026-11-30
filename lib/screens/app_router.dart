@@ -76,7 +76,7 @@ class _AuthScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.directions_car, size: 100, color: Colors.blue),
+            const Icon(Icons.directions_car, size: 100, color: const Color(0xFFFF7A00)),
             const SizedBox(height: 20),
             const Text(
               'Car Maintenance Tracker',
