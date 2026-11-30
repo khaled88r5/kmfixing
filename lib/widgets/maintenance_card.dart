@@ -115,7 +115,7 @@ class MaintenanceCard extends StatelessWidget {
               if (event.kmReminderEnabled) ...[
                 Row(
                   children: [
-                    const Icon(Icons.straighten, size: 16, color: Colors.blue),
+                    const Icon(Icons.straighten, size: 16, color: const Color(0xFFFF7A00)),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -235,7 +235,7 @@ class MaintenanceCard extends StatelessWidget {
       case MaintenanceType.brakePadReplacement:
         return Colors.red;
       case MaintenanceType.filterChange:
-        return Colors.blue;
+        return const Color(0xFFFF7A00);
       case MaintenanceType.tireRotation:
         return Colors.green;
       case MaintenanceType.brakeFluidChange:
