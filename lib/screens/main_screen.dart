@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
 import 'main_screen_widgets.dart';
+import 'settings_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -31,6 +32,14 @@ class _MainScreenState extends State<MainScreen> {
             elevation: 2,
             actions: [
               IconButton(
+                tooltip: 'Settings',
+                icon: const Icon(Icons.settings),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Sign out',
                 icon: const Icon(Icons.logout),
                 onPressed: () => provider.signOut(),
               ),
