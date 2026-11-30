@@ -51,6 +51,20 @@ class FirebaseService {
 
   Future<void> deleteVehicle(String vehicleId) async {
     try {
+      // Remove the vehicle's trips and maintenance events too, so no
+      // orphaned documents are left behind.
+      for (final name in ['trips', 'maintenance_events']) {
+        final snap = await _firestore
+            .collection(name)
+            .where('vehicleId', isEqualTo: vehicleId)
+            .get();
+        if (snap.docs.isEmpty) continue;
+        final batch = _firestore.batch();
+        for (final d in snap.docs) {
+          batch.delete(d.reference);
+        }
+        await batch.commit();
+      }
       await _firestore.collection('vehicles').doc(vehicleId).delete();
     } catch (e) {
       rethrow;
