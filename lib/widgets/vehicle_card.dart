@@ -32,86 +32,125 @@ class VehicleCard extends StatelessWidget {
   }
 
   Widget _buildCard(double calculatedCurrentKm) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 16),
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Icon(
-                    Icons.directions_car,
-                    size: 32,
-                    color: const Color(0xFFFF7A00),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          vehicle.displayName,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          'Current: ${calculatedCurrentKm.toStringAsFixed(1)} km',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey,
-                          ),
-                        ),
-                        Text(
-                          'Start: ${vehicle.startKilometers.toStringAsFixed(1)} km',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (onDelete != null)
-                    IconButton(
-                      icon: const Icon(Icons.delete, color: Colors.red),
-                      onPressed: onDelete,
-                    )
-                  else
-                    const Icon(Icons.chevron_right),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: _buildInfoItem(
-                      'Last Maintenance',
-                      DateFormat(
-                        'MMM dd, yyyy',
-                      ).format(vehicle.lastMaintenanceDate),
-                      Icons.build,
-                    ),
-                  ),
-                  Expanded(
-                    child: _buildInfoItem(
-                      'Year',
-                      vehicle.year.toString(),
-                      Icons.calendar_today,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+    return Builder(builder: (context) {
+      final scheme = Theme.of(context).colorScheme;
+      final selected =
+          Provider.of<AppProvider>(context).selectedVehicle?.id == vehicle.id;
+      final tripCount = Provider.of<AppProvider>(context)
+          .trips
+          .where((t) => t.vehicleId == vehicle.id)
+          .length;
+      return Card(
+        margin: const EdgeInsets.only(bottom: 14),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22),
+          side: BorderSide(
+            color: selected ? scheme.primary : scheme.outlineVariant,
+            width: selected ? 1.5 : 1,
           ),
         ),
-      ),
-    );
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: scheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Icon(Icons.directions_car, color: scheme.primary),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${vehicle.make} ${vehicle.model}',
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          Text(
+                            '${vehicle.year}',
+                            style: TextStyle(
+                              color: scheme.onSurface.withValues(alpha: 0.6),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (selected)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: scheme.primary,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Text(
+                          'Active',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    if (onDelete != null)
+                      PopupMenuButton<String>(
+                        onSelected: (_) => onDelete!(),
+                        itemBuilder: (_) => const [
+                          PopupMenuItem(
+                            value: 'delete',
+                            child: Text('Delete vehicle'),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildInfoItem(
+                        'ODOMETER',
+                        '${calculatedCurrentKm.toStringAsFixed(0)} km',
+                        Icons.speed,
+                      ),
+                    ),
+                    Expanded(
+                      child: _buildInfoItem(
+                        'TRIPS',
+                        '$tripCount',
+                        Icons.route,
+                      ),
+                    ),
+                    Expanded(
+                      child: _buildInfoItem(
+                        'LAST SERVICE',
+                        DateFormat('d MMM yyyy')
+                            .format(vehicle.lastMaintenanceDate),
+                        Icons.build,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
   }
 
   Widget _buildInfoItem(String label, String value, IconData icon) {
@@ -120,18 +159,23 @@ class VehicleCard extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(icon, size: 16, color: Colors.grey),
+            Icon(icon, size: 13, color: Colors.grey),
             const SizedBox(width: 4),
             Text(
               label,
-              style: const TextStyle(fontSize: 12, color: Colors.grey),
+              style: const TextStyle(
+                fontSize: 10,
+                letterSpacing: 1,
+                fontWeight: FontWeight.w600,
+                color: Colors.grey,
+              ),
             ),
           ],
         ),
         const SizedBox(height: 4),
         Text(
           value,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
         ),
       ],
     );
