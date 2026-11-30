@@ -52,7 +52,7 @@ class DashboardHeaderControls extends StatelessWidget {
             icon: const Icon(Icons.notifications),
             label: const Text('Test Notification'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
+              backgroundColor: const Color(0xFFFF7A00),
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(
                 horizontal: 24,
@@ -97,35 +97,66 @@ class VehicleSelectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final v = selectedVehicle;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
-            const Text(
-              'Selected Vehicle',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            DropdownButtonFormField<Vehicle>(
-              value: selectedVehicle,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Choose Vehicle',
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: scheme.primaryContainer,
+                borderRadius: BorderRadius.circular(14),
               ),
-              items: provider.vehicles.map((vehicle) {
-                return DropdownMenuItem(
-                  value: vehicle,
-                  child: Text(vehicle.displayName),
-                );
-              }).toList(),
-              onChanged: (vehicle) {
-                if (vehicle != null) {
-                  provider.selectVehicle(vehicle);
-                }
-              },
+              child: Icon(Icons.directions_car, color: scheme.primary),
             ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'CURRENT VEHICLE',
+                    style: TextStyle(
+                      fontSize: 11,
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w600,
+                      color: scheme.onSurface.withValues(alpha: 0.55),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    v?.displayName ?? 'No vehicle',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (v != null)
+                    Text(
+                      '${v.currentKilometers.toStringAsFixed(0)} km',
+                      style: TextStyle(
+                        color: scheme.onSurface.withValues(alpha: 0.7),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (provider.vehicles.length > 1)
+              PopupMenuButton<Vehicle>(
+                tooltip: 'Switch vehicle',
+                icon: Icon(Icons.swap_horiz, color: scheme.primary),
+                onSelected: provider.selectVehicle,
+                itemBuilder: (context) => provider.vehicles
+                    .map((x) => PopupMenuItem(
+                          value: x,
+                          child: Text(x.displayName),
+                        ))
+                    .toList(),
+              ),
           ],
         ),
       ),
@@ -226,12 +257,12 @@ class TrackingSectionCard extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: isWakeLockEnabled
-                    ? Colors.blue.withOpacity(0.1)
+                    ? const Color(0xFFFF7A00).withOpacity(0.1)
                     : Colors.grey.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
                   color: isWakeLockEnabled
-                      ? Colors.blue.withOpacity(0.3)
+                      ? const Color(0xFFFF7A00).withOpacity(0.3)
                       : Colors.grey.withOpacity(0.3),
                 ),
               ),
@@ -241,7 +272,7 @@ class TrackingSectionCard extends StatelessWidget {
                     isWakeLockEnabled
                         ? Icons.battery_charging_full
                         : Icons.battery_std,
-                    color: isWakeLockEnabled ? Colors.blue : Colors.grey,
+                    color: isWakeLockEnabled ? const Color(0xFFFF7A00) : Colors.grey,
                     size: 20,
                   ),
                   const SizedBox(width: 8),
@@ -257,7 +288,7 @@ class TrackingSectionCard extends StatelessWidget {
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                             color: isWakeLockEnabled
-                                ? Colors.blue[700]
+                                ? const Color(0xFFFF7A00)
                                 : Colors.grey[700],
                           ),
                         ),
@@ -440,7 +471,7 @@ class TripInfoCard extends StatelessWidget {
                   label: 'Distance',
                   value: trip.formattedDistance,
                   icon: Icons.straighten,
-                  color: Colors.blue,
+                  color: const Color(0xFFFF7A00),
                 ),
               ),
               Expanded(
@@ -551,7 +582,7 @@ class _StatItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Icon(icon, size: 24, color: Colors.blue),
+        Icon(icon, size: 24, color: const Color(0xFFFF7A00)),
         const SizedBox(height: 8),
         Text(
           value,
