@@ -299,7 +299,8 @@ class AppProvider with ChangeNotifier {
       _setLoading(true);
       await _firebaseService.deleteVehicle(vehicleId);
       if (_selectedVehicle?.id == vehicleId) {
-        _selectedVehicle = _vehicles.isNotEmpty ? _vehicles.first : null;
+        final remaining = _vehicles.where((v) => v.id != vehicleId).toList();
+        _selectedVehicle = remaining.isNotEmpty ? remaining.first : null;
       }
       _setLoading(false);
     } catch (e) {
