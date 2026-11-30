@@ -144,7 +144,7 @@ class VehicleOverviewTab extends StatelessWidget {
               Expanded(
                 child: _StatCard(
                   title: 'Total Cost',
-                  value: '\$${totalCost.toStringAsFixed(2)}',
+                  value: '${totalCost.toStringAsFixed(2)} EGP',
                   icon: Icons.attach_money,
                   color: Colors.red,
                 ),
