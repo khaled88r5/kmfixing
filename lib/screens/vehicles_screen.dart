@@ -14,9 +14,33 @@ class VehiclesScreen extends StatelessWidget {
       builder: (context, provider, child) {
         return ListView.builder(
           padding: const EdgeInsets.all(16),
-          itemCount: provider.vehicles.length,
+          itemCount: provider.vehicles.length + 1,
           itemBuilder: (context, index) {
-            final vehicle = provider.vehicles[index];
+            if (index == 0) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 14, left: 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Garage',
+                      style:
+                          TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
+                    ),
+                    Text(
+                      '${provider.vehicles.length} vehicle${provider.vehicles.length == 1 ? '' : 's'} registered',
+                      style: TextStyle(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }
+            final vehicle = provider.vehicles[index - 1];
             return VehicleCard(
               vehicle: vehicle,
               onTap: () => Navigator.push(
