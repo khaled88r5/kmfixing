@@ -210,6 +210,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ServiceDueSection(
                         events: provider.maintenanceEvents,
                         vehicle: selectedVehicle,
+                        trips: provider.trips,
                         onViewAll: () => Navigator.push(
                           context,
                           MaterialPageRoute(
