@@ -17,7 +17,8 @@ class FirebaseService {
       final result = await _auth.signInAnonymously();
       return result;
     } catch (e) {
-      return null;
+      // Let the caller show the real reason instead of failing silently.
+      rethrow;
     }
   }
 
