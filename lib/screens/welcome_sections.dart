@@ -8,7 +8,7 @@ class WelcomeHeader extends StatelessWidget {
     return const Column(
       children: [
         SizedBox(height: 40),
-        Icon(Icons.directions_car, size: 80, color: Colors.blue),
+        Icon(Icons.directions_car, size: 80, color: const Color(0xFFFF7A00)),
         SizedBox(height: 24),
         Text(
           'Welcome to Car Maintenance Tracker!',
