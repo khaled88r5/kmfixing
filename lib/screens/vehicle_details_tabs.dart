@@ -51,7 +51,7 @@ class VehicleOverviewTab extends StatelessWidget {
                       const Icon(
                         Icons.directions_car,
                         size: 48,
-                        color: Colors.blue,
+                        color: const Color(0xFFFF7A00),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
@@ -115,7 +115,7 @@ class VehicleOverviewTab extends StatelessWidget {
                   title: 'Total Trips',
                   value: trips.length.toString(),
                   icon: Icons.route,
-                  color: Colors.blue,
+                  color: const Color(0xFFFF7A00),
                 ),
               ),
               const SizedBox(width: 8),
