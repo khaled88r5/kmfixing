@@ -78,7 +78,7 @@ class MaintenanceCard extends StatelessWidget {
                 Expanded(
                   child: _buildInfoItem(
                     'Cost',
-                    '\$${event.cost.toStringAsFixed(2)}',
+                    '${event.cost.toStringAsFixed(2)} EGP',
                     Icons.attach_money,
                   ),
                 ),
