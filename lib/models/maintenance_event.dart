@@ -187,10 +187,14 @@ class MaintenanceEvent {
       case 'day':
         return lastDate.add(Duration(days: dateReminderInterval));
       case 'month':
+        final total = lastDate.month - 1 + dateReminderInterval;
+        final y = lastDate.year + total ~/ 12;
+        final mo = total % 12 + 1;
+        final lastDayOfMonth = DateTime(y, mo + 1, 0).day;
         return DateTime(
-          lastDate.year,
-          lastDate.month + dateReminderInterval,
-          lastDate.day,
+          y,
+          mo,
+          lastDate.day > lastDayOfMonth ? lastDayOfMonth : lastDate.day,
         );
       case 'year':
         return DateTime(
