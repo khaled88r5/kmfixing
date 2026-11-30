@@ -46,7 +46,7 @@ class VehicleCard extends StatelessWidget {
                   const Icon(
                     Icons.directions_car,
                     size: 32,
-                    color: Colors.blue,
+                    color: const Color(0xFFFF7A00),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
