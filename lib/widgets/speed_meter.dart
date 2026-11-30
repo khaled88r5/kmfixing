@@ -218,18 +218,18 @@ class _SpeedMeterState extends State<SpeedMeter> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.1),
+                color: Colors.black.withOpacity(0.25),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.red.withOpacity(0.3)),
+                border: Border.all(color: Colors.white.withOpacity(0.35)),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.error, color: Colors.red, size: 20),
+                  Icon(Icons.error_outline, color: Colors.white, size: 20),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       _errorMessage!,
-                      style: const TextStyle(color: Colors.red, fontSize: 12),
+                      style: const TextStyle(color: Colors.white, fontSize: 12),
                     ),
                   ),
                 ],
