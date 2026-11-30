@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
@@ -43,10 +44,11 @@ class TripsScreen extends StatelessWidget {
                         icon: const Icon(Icons.add),
                         label: const Text('Add Manual Trip'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blue[600],
+                          backgroundColor: Theme.of(context).colorScheme.primary,
                           foregroundColor: Colors.white,
                         ),
                       ),
+                      if (kDebugMode) ...[
                       const SizedBox(height: 12),
                       ElevatedButton.icon(
                         onPressed: () => provider.addTestTrip(),
@@ -57,6 +59,7 @@ class TripsScreen extends StatelessWidget {
                           foregroundColor: Colors.white,
                         ),
                       ),
+                      ],
                     ],
                   ),
                 )
