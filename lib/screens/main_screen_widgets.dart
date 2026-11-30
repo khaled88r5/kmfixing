@@ -21,26 +21,30 @@ class MainBottomNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BottomNavigationBar(
-      currentIndex: currentIndex,
-      onTap: onTap,
-      type: BottomNavigationBarType.fixed,
-      backgroundColor: Colors.blue[800],
-      selectedItemColor: Colors.white,
-      unselectedItemColor: Colors.blue[200],
-      selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
-      unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal),
-      items: const [
-        BottomNavigationBarItem(
-          icon: Icon(Icons.dashboard),
+    return NavigationBar(
+      selectedIndex: currentIndex,
+      onDestinationSelected: onTap,
+      destinations: const [
+        NavigationDestination(
+          icon: Icon(Icons.dashboard_outlined),
+          selectedIcon: Icon(Icons.dashboard),
           label: 'Dashboard',
         ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.directions_car),
+        NavigationDestination(
+          icon: Icon(Icons.directions_car_outlined),
+          selectedIcon: Icon(Icons.directions_car),
           label: 'Vehicles',
         ),
-        BottomNavigationBarItem(icon: Icon(Icons.route), label: 'Trips'),
-        BottomNavigationBarItem(icon: Icon(Icons.build), label: 'Maintenance'),
+        NavigationDestination(
+          icon: Icon(Icons.route_outlined),
+          selectedIcon: Icon(Icons.route),
+          label: 'Trips',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.build_outlined),
+          selectedIcon: Icon(Icons.build),
+          label: 'Service',
+        ),
       ],
     );
   }
@@ -90,8 +94,7 @@ class MainFloatingActionButton extends StatelessWidget {
             context,
             MaterialPageRoute(builder: (context) => const AddVehicleScreen()),
           ),
-          backgroundColor: Colors.blue[600],
-          foregroundColor: Colors.white,
+          tooltip: 'Add',
           child: const Icon(Icons.add),
         );
       case 2:
@@ -100,8 +103,7 @@ class MainFloatingActionButton extends StatelessWidget {
             context,
             MaterialPageRoute(builder: (context) => const AddTripScreen()),
           ),
-          backgroundColor: Colors.blue[600],
-          foregroundColor: Colors.white,
+          tooltip: 'Add',
           child: const Icon(Icons.add),
         );
       case 3:
@@ -112,8 +114,7 @@ class MainFloatingActionButton extends StatelessWidget {
               builder: (context) => const AddMaintenanceScreen(),
             ),
           ),
-          backgroundColor: Colors.blue[600],
-          foregroundColor: Colors.white,
+          tooltip: 'Add',
           child: const Icon(Icons.add),
         );
       default:
