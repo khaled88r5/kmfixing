@@ -75,19 +75,22 @@ class _Tile extends StatelessWidget {
 class ServiceDueSection extends StatelessWidget {
   final List<MaintenanceEvent> events;
   final Vehicle? vehicle;
+  final List<Trip> trips;
   final VoidCallback onViewAll;
   const ServiceDueSection({
     super.key,
     required this.events,
     required this.vehicle,
+    required this.trips,
     required this.onViewAll,
   });
 
   @override
   Widget build(BuildContext context) {
-    final km = vehicle?.currentKilometers ?? 0;
+    final km = vehicle?.calculateCurrentKilometers(trips) ?? 0;
     final items = events
-        .where((e) => e.kmReminderEnabled && e.kmReminderInterval > 0)
+        .where((e) => e.vehicleId == vehicle?.id &&
+             e.kmReminderEnabled && e.kmReminderInterval > 0)
         .map((e) => _ServiceItem(e, km))
         .toList()
       ..sort((a, b) => b.progress.compareTo(a.progress));
