@@ -83,7 +83,7 @@ class MaintenanceReminderService {
 
       // KM-based overdue
       if (event.kmReminderEnabled && event.kmReminderInterval > 0) {
-        if (currentVehicleKm > targetKm + _kmEpsilon) {
+        if (currentVehicleKm >= targetKm - _kmEpsilon) {
           isOverdue = true;
           final reminder = await _sendTripMaintenanceReminder(
             event,
@@ -104,7 +104,7 @@ class MaintenanceReminderService {
       if (event.dateReminderEnabled && event.dateReminderInterval > 0) {
         final nextDate = event.getNextDateMaintenance();
         final now = DateTime.now();
-        if (now.isAfter(nextDate) && !_isSameDay(now, nextDate)) {
+        if (!now.isBefore(nextDate) || _isSameDay(now, nextDate)) {
           isOverdue = true;
           final reminder = await _sendMaintenanceReminder(
             event,
