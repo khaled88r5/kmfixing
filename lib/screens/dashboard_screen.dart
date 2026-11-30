@@ -8,6 +8,7 @@ import '../services/location_service.dart';
 import '../services/wake_lock_service.dart';
 import 'add_maintenance_screen.dart';
 import 'dashboard/dashboard_dialogs.dart';
+import 'dashboard/dashboard_redesign.dart';
 import 'dashboard/dashboard_sections.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -188,13 +189,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (provider.vehicles.isNotEmpty) ...[
-                      VehicleSelectionCard(
-                        provider: provider,
-                        selectedVehicle: selectedVehicle,
-                      ),
-                      const SizedBox(height: 16),
-                    ],
                     if (selectedVehicle != null) ...[
                       TrackingSectionCard(
                         provider: provider,
@@ -203,27 +197,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           provider.motionDetectionCooldownRemaining,
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      QuickStatsCard(
-                        vehicle: selectedVehicle,
+                      const SizedBox(height: 14),
+                      WeekStatsRow(trips: provider.trips),
+                      const SizedBox(height: 14),
+                    ],
+                    if (provider.vehicles.isNotEmpty) ...[
+                      VehicleSelectionCard(
                         provider: provider,
+                        selectedVehicle: selectedVehicle,
                       ),
-                      const SizedBox(height: 16),
-                    ],
-                    if (provider.trips.isNotEmpty) ...[
-                      RecentTripsSection(provider: provider),
-                      const SizedBox(height: 16),
-                    ],
-                    if (provider.maintenanceEvents.isNotEmpty) ...[
-                      MaintenanceScheduleSection(
-                        provider: provider,
-                        onAddMaintenance: () => Navigator.push(
+                      const SizedBox(height: 18),
+                      ServiceDueSection(
+                        events: provider.maintenanceEvents,
+                        vehicle: selectedVehicle,
+                        onViewAll: () => Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (context) => const AddMaintenanceScreen(),
                           ),
                         ),
                       ),
+                      const SizedBox(height: 16),
+                    ],
+                    if (provider.trips.isNotEmpty) ...[
+                      RecentTripsSection(provider: provider),
                       const SizedBox(height: 16),
                     ],
                   ],
