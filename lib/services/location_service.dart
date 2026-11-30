@@ -41,8 +41,16 @@ class LocationService {
   static const double _minSegmentKm = 0.004; // ignore jitter under 4 m
   static const double _maxSpeedKmh = 250.0; // ignore impossible jumps
 
+  // Every leg is its own trip: a trip ends after the car has been stopped
+  // (or crawling under 5 km/h) for this long, and the next movement starts a
+  // fresh trip.
+  static const Duration _stopAfter = Duration(seconds: 90);
+  static const double _minTripKm = 0.05; // shorter "trips" are GPS noise
+  static const double _movingKmh = 5.0;
+  DateTime? _lastMovingTime;
+  Timer? _stopCheckTimer;
+
   // Motion detection confirmation variables
-  bool _motionConfirmationPending = false;
   DateTime? _lastMotionDenialTime;
   Timer? _cooldownTimer;
   static const Duration _cooldownDuration = Duration(minutes: 10);
@@ -318,91 +326,67 @@ class LocationService {
 
   // Handle auto start/stop based on speed
   void _handleAutoStartStop(double speed) {
-    if (speed > 5.0) {
-      // Lowered threshold to 5 km/h for better motion detection
-      // Start tracking when speed > 5 km/h
-      if (!_isTracking && !_motionConfirmationPending) {
-        _handleMotionDetection();
-      }
+    if (speed > _movingKmh) {
+      _lastMovingTime = DateTime.now();
       _lastZeroSpeedTime = null;
-    } else if (speed <= 5.0) {
-      // Stop tracking when speed <= 5 km/h for 2 minutes
-      if (_lastZeroSpeedTime == null) {
-        _lastZeroSpeedTime = DateTime.now();
-      } else {
-        final timeSinceZeroSpeed = DateTime.now().difference(
-          _lastZeroSpeedTime!,
-        );
-        if (timeSinceZeroSpeed.inMinutes >= 2 && _isTracking) {
-          // Auto-stop after 2 minutes of zero/low speed
-          _handleAutoStop();
-        }
+      // Moving and no active trip: start a new leg right away.
+      if (!_isTracking &&
+          _currentVehicleId != null &&
+          _currentUserId != null) {
+        _startTrackingImmediately();
       }
+    } else {
+      _lastZeroSpeedTime ??= DateTime.now();
     }
   }
 
-  // Handle auto-stop with unsaved trip check
-  void _handleAutoStop() async {
-    try {
-      // Check if there's an unsaved trip that needs to be saved first
-      if (_currentTrip != null && _currentTrip!.id.isEmpty) {
-        // There's an unsaved trip, we need to save it before stopping
-        await _saveUnsavedTripBeforeStop();
-      }
-
-      // Now stop tracking
-      stopTracking();
-    } catch (e) {
-      // Error handling without print statements
+  // Runs every few seconds while a trip is active. GPS updates stop arriving
+  // when the car is parked, so the end of a trip has to be detected by a timer
+  // and not by incoming locations.
+  void _checkStopped() {
+    if (!_isTracking || _currentTrip == null) return;
+    final since = _lastMovingTime ?? _currentTrip!.startTime;
+    if (DateTime.now().difference(since) >= _stopAfter) {
+      _finishTrip();
     }
   }
 
-  // Save unsaved trip before stopping
-  Future<void> _saveUnsavedTripBeforeStop() async {
-    try {
-      if (_currentTrip != null && _currentTrip!.id.isEmpty) {
-        // Mark the trip as completed
-        final now = DateTime.now();
-        final completedTrip = _currentTrip!.copyWith(
-          endTime: now,
-          isActive: false,
-          updatedAt: now,
-        );
-
-        // Send the completed trip to be saved
-        _tripUpdateController.add(completedTrip);
-
-        // Clear the current trip
-        _currentTrip = null;
-      }
-    } catch (e) {
-      // Error handling without print statements
-    }
+  void _startStopTimer() {
+    _stopCheckTimer?.cancel();
+    _stopCheckTimer = Timer.periodic(
+      const Duration(seconds: 10),
+      (_) => _checkStopped(),
+    );
   }
 
-  // Handle motion detection
-  void _handleMotionDetection() {
-    if (_motionConfirmationPending) return;
-
-    _motionConfirmationPending = true;
-
-    // Check if there's already an active trip
-    if (_isTracking && _currentTrip != null) {
-      // There's already an active trip, just send motion detection event
-      _sendMotionDetectionEvent();
-    } else if (!_isTracking &&
-        _currentVehicleId != null &&
-        _currentUserId != null) {
-      // No active trip, start tracking immediately
-      _startTrackingImmediately();
-    }
-
-    // Start cooldown timer
-    _cooldownTimer?.cancel();
-    _cooldownTimer = Timer(_cooldownDuration, () {
-      _motionConfirmationPending = false;
-      _lastMotionDenialTime = null;
-    });
+  /// Ends the current trip (one leg), emits it once so it gets saved, and
+  /// leaves the service ready for the next movement.
+  void _finishTrip({bool discard = false}) {
+    _stopCheckTimer?.cancel();
+    _stopCheckTimer = null;
+    final trip = _currentTrip;
+    _isTracking = false;
+    _lastZeroSpeedTime = null;
+    _currentTrip = null;
+    _lastTripLat = null;
+    _lastTripLon = null;
+    _lastTripPointTime = null;
+    final end = _lastMovingTime ?? DateTime.now();
+    _lastMovingTime = null;
+    _wakeLockService.disableForTracking();
+    if (trip == null || discard || trip.distance < _minTripKm) return;
+    final seconds = end.difference(trip.startTime).inSeconds;
+    final duration = seconds > 0 ? seconds : trip.duration;
+    final avg = duration > 0 ? (trip.distance / duration) * 3600 : 0.0;
+    _tripUpdateController.add(
+      trip.copyWith(
+        endTime: end,
+        duration: duration,
+        averageSpeed: avg,
+        isActive: false,
+        updatedAt: DateTime.now(),
+      ),
+    );
   }
 
   // Send motion detection event
@@ -462,6 +446,9 @@ class LocationService {
         createdAt: now,
         updatedAt: now,
       );
+      _lastMovingTime = now;
+      _startStopTimer();
+      _wakeLockService.enableForTracking();
 
       // Broadcast trip update
       _tripUpdateController.add(_currentTrip!);
@@ -497,13 +484,7 @@ class LocationService {
   // Stop tracking and delete the current trip
   void _stopTrackingAndDeleteTrip() {
     try {
-      _isTracking = false;
-      _motionConfirmationPending = false;
-
-      // Clear the current trip
-      _currentTrip = null;
-
-      // Don't send null update - the UI will handle the trip state change
+      _finishTrip(discard: true);
     } catch (e) {
       // Error handling without print statements
     }
@@ -548,6 +529,9 @@ class LocationService {
         createdAt: now,
         updatedAt: now,
       );
+      _lastMovingTime = now;
+      _startStopTimer();
+      _wakeLockService.enableForTracking();
     } catch (e) {
       // Error handling without print statements
       _isTracking = false;
@@ -588,14 +572,8 @@ class LocationService {
   // Stop tracking current trip
   Future<void> stopTracking() async {
     try {
-      _isTracking = false;
-
-      // Disable wake lock when tracking stops
-      await _wakeLockService.disableForTracking();
-
-      // Clear current trip
-      _currentTrip = null;
-      // Don't send null update - the UI will handle the trip state change
+      // Manual stop: end and save the current leg.
+      _finishTrip();
     } catch (e) {
       // Error handling without print statements
     }
@@ -637,6 +615,7 @@ class LocationService {
     _locationStream?.cancel();
     _autoStopTimer?.cancel();
     _cooldownTimer?.cancel();
+    _stopCheckTimer?.cancel();
     _tripUpdateController.close();
     _speedUpdateController.close();
     _motionDetectionController.close();
