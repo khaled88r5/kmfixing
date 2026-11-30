@@ -206,12 +206,12 @@ class FirebaseService {
     return _firestore
         .collection('maintenance_events')
         .where('userId', isEqualTo: userId)
-        .orderBy('nextServiceDate')
         .snapshots()
         .map((snapshot) {
           return snapshot.docs
               .map((doc) => MaintenanceEvent.fromMap(doc.data(), doc.id))
-              .toList();
+              .toList()
+            ..sort((a, b) => b.serviceDate.compareTo(a.serviceDate));
         });
   }
 
@@ -219,12 +219,12 @@ class FirebaseService {
     return _firestore
         .collection('maintenance_events')
         .where('vehicleId', isEqualTo: vehicleId)
-        .orderBy('nextServiceDate')
         .snapshots()
         .map((snapshot) {
           return snapshot.docs
               .map((doc) => MaintenanceEvent.fromMap(doc.data(), doc.id))
-              .toList();
+              .toList()
+            ..sort((a, b) => b.serviceDate.compareTo(a.serviceDate));
         });
   }
 
@@ -252,7 +252,8 @@ class FirebaseService {
         .map((snapshot) {
           return snapshot.docs
               .map((doc) => MaintenanceEvent.fromMap(doc.data(), doc.id))
-              .toList();
+              .toList()
+            ..sort((a, b) => b.serviceDate.compareTo(a.serviceDate));
         });
   }
 }
