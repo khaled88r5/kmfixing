@@ -132,22 +132,12 @@ class _SpeedMeterState extends State<SpeedMeter> {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: 300,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Colors.blue[900]!, Colors.blue[800]!, Colors.blue[700]!],
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.3),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
-          ),
-        ],
+        color: const Color(0xFF161A20),
+        border: Border.all(color: const Color(0xFF2B313A)),
+        borderRadius: BorderRadius.circular(24),
       ),
+      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -179,36 +169,42 @@ class _SpeedMeterState extends State<SpeedMeter> {
             ),
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
 
-          // Speed display - Large bold text at center
-          Text(
-            '${_currentSpeed.toStringAsFixed(1)} km/h',
-            style: const TextStyle(
-              fontSize: 48,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              shadows: [
-                Shadow(
-                  color: Colors.black,
-                  blurRadius: 4,
-                  offset: Offset(0, 2),
+          SizedBox(
+            width: 210,
+            height: 210,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                CustomPaint(
+                  size: const Size(210, 210),
+                  painter: _GaugePainter((_currentSpeed / 180).clamp(0.0, 1.0)),
+                ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      _currentSpeed.toStringAsFixed(0),
+                      style: const TextStyle(
+                        fontSize: 64,
+                        height: 1.0,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    ),
+                    Text(
+                      'KM/H',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 2,
+                        color: Colors.white.withOpacity(0.6),
+                      ),
+                    ),
+                  ],
                 ),
               ],
-            ),
-            textAlign: TextAlign.center,
-          ),
-
-          const SizedBox(height: 10),
-
-          // Speed label
-          Text(
-            'CURRENT SPEED',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Colors.white.withOpacity(0.8),
-              letterSpacing: 2,
             ),
           ),
 
@@ -248,8 +244,8 @@ class _SpeedMeterState extends State<SpeedMeter> {
                 icon: const Icon(Icons.play_arrow),
                 label: const Text('Start'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
-                  foregroundColor: Colors.white,
+                  backgroundColor: const Color(0xFF22C55E),
+                  foregroundColor: Colors.black,
                 ),
               ),
               const SizedBox(width: 16),
@@ -268,4 +264,32 @@ class _SpeedMeterState extends State<SpeedMeter> {
       ),
     );
   }
+}
+
+
+class _GaugePainter extends CustomPainter {
+  final double value; // 0..1
+  _GaugePainter(this.value);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Rect.fromLTWH(10, 10, size.width - 20, size.height - 20);
+    const start = 2.35; // ~135 degrees
+    const sweep = 4.7; // ~270 degrees
+    final track = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 14
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0xFF2B313A);
+    final fill = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 14
+      ..strokeCap = StrokeCap.round
+      ..color = value > 0.75 ? const Color(0xFFEF4444) : const Color(0xFFFF7A00);
+    canvas.drawArc(rect, start, sweep, false, track);
+    if (value > 0) canvas.drawArc(rect, start, sweep * value, false, fill);
+  }
+
+  @override
+  bool shouldRepaint(_GaugePainter old) => old.value != value;
 }
