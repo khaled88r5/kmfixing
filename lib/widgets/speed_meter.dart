@@ -233,33 +233,6 @@ class _SpeedMeterState extends State<SpeedMeter> {
             ),
           ],
 
-          const SizedBox(height: 16),
-
-          // Control buttons
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ElevatedButton.icon(
-                onPressed: _isListening ? null : _restartLocationUpdates,
-                icon: const Icon(Icons.play_arrow),
-                label: const Text('Start'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF22C55E),
-                  foregroundColor: Colors.black,
-                ),
-              ),
-              const SizedBox(width: 16),
-              ElevatedButton.icon(
-                onPressed: _isListening ? _stopLocationUpdates : null,
-                icon: const Icon(Icons.stop),
-                label: const Text('Stop'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
-                  foregroundColor: Colors.white,
-                ),
-              ),
-            ],
-          ),
         ],
       ),
     );
