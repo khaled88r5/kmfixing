@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 
 import '../providers/app_provider.dart';
 import 'add_maintenance_screen.dart';
@@ -24,26 +25,26 @@ class MainBottomNavigationBar extends StatelessWidget {
     return NavigationBar(
       selectedIndex: currentIndex,
       onDestinationSelected: onTap,
-      destinations: const [
+      destinations: [
         NavigationDestination(
           icon: Icon(Icons.dashboard_outlined),
           selectedIcon: Icon(Icons.dashboard),
-          label: 'Dashboard',
+          label: t('Dashboard'),
         ),
         NavigationDestination(
           icon: Icon(Icons.directions_car_outlined),
           selectedIcon: Icon(Icons.directions_car),
-          label: 'Vehicles',
+          label: t('Vehicles'),
         ),
         NavigationDestination(
           icon: Icon(Icons.route_outlined),
           selectedIcon: Icon(Icons.route),
-          label: 'Trips',
+          label: t('Trips'),
         ),
         NavigationDestination(
           icon: Icon(Icons.build_outlined),
           selectedIcon: Icon(Icons.build),
-          label: 'Service',
+          label: t('Service'),
         ),
       ],
     );
@@ -94,7 +95,7 @@ class MainFloatingActionButton extends StatelessWidget {
             context,
             MaterialPageRoute(builder: (context) => const AddVehicleScreen()),
           ),
-          tooltip: 'Add',
+          tooltip: t('Add'),
           child: const Icon(Icons.add),
         );
       case 2:
@@ -103,7 +104,7 @@ class MainFloatingActionButton extends StatelessWidget {
             context,
             MaterialPageRoute(builder: (context) => const AddTripScreen()),
           ),
-          tooltip: 'Add',
+          tooltip: t('Add'),
           child: const Icon(Icons.add),
         );
       case 3:
@@ -114,7 +115,7 @@ class MainFloatingActionButton extends StatelessWidget {
               builder: (context) => const AddMaintenanceScreen(),
             ),
           ),
-          tooltip: 'Add',
+          tooltip: t('Add'),
           child: const Icon(Icons.add),
         );
       default:
