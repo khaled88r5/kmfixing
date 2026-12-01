@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import '../models/maintenance_event.dart';
 import '../models/maintenance_type.dart';
 
@@ -32,8 +33,8 @@ class MaintenanceScheduleCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Maintenance Schedule',
+                  Text(
+                    t('Maintenance Schedule'),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   IconButton(
@@ -43,9 +44,9 @@ class MaintenanceScheduleCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              const Center(
+              Center(
                 child: Text(
-                  'No upcoming maintenance scheduled',
+                  t('No upcoming maintenance scheduled'),
                   style: TextStyle(color: Colors.grey),
                 ),
               ),
@@ -64,8 +65,8 @@ class MaintenanceScheduleCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Upcoming Maintenance',
+                Text(
+                  t('Upcoming Maintenance'),
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 IconButton(
