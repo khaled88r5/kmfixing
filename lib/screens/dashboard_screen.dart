@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/app_provider.dart';
@@ -113,8 +114,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     provider.resetMaintenanceKm(event);
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Maintenance reset successfully'),
+      SnackBar(
+        content: Text(t('Maintenance reset successfully')),
         backgroundColor: Colors.green,
       ),
     );
@@ -136,15 +137,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void _handleMotionConfirmation(bool hasActiveTrip) {
     if (hasActiveTrip) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Continuing with existing trip.'),
+        SnackBar(
+          content: Text(t('Continuing with existing trip.')),
           backgroundColor: Colors.green,
         ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Trip tracking confirmed and continuing.'),
+        SnackBar(
+          content: Text(t('Trip tracking confirmed and continuing.')),
           backgroundColor: Colors.green,
         ),
       );
@@ -156,8 +157,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     provider.discardCurrentTrip();
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Trip tracking stopped and deleted'),
+      SnackBar(
+        content: Text(t('Trip tracking stopped and deleted')),
         backgroundColor: Colors.orange,
       ),
     );
@@ -216,7 +217,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (context) => Scaffold(
-                              appBar: AppBar(title: const Text('Service schedule')),
+                              appBar: AppBar(title: Text(t('Service schedule'))),
                               body: const MaintenanceScreen(),
                             ),
                           ),
@@ -282,16 +283,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
         if (isEnabled) {
           _wakeLockService.disableWakeLock();
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Wake lock disabled.'),
+            SnackBar(
+              content: Text(t('Wake lock disabled.')),
               backgroundColor: Colors.orange,
             ),
           );
         } else {
           _wakeLockService.enableWakeLock();
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Wake lock enabled.'),
+            SnackBar(
+              content: Text(t('Wake lock enabled.')),
               backgroundColor: Colors.green,
             ),
           );
