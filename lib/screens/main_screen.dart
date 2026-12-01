@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
 import 'main_screen_widgets.dart';
@@ -31,14 +32,14 @@ class _MainScreenState extends State<MainScreen> {
             ),
             actions: [
               IconButton(
-                tooltip: 'Settings',
+                tooltip: t('Settings'),
                 icon: const Icon(Icons.settings),
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => const SettingsScreen()),
                 ),
               ),
               IconButton(
-                tooltip: 'Sign out',
+                tooltip: t('Sign out'),
                 icon: const Icon(Icons.logout),
                 onPressed: () => provider.signOut(),
               ),
