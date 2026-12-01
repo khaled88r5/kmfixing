@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/app_provider.dart';
@@ -13,14 +14,14 @@ class AppRouter extends StatelessWidget {
     return Consumer<AppProvider>(
       builder: (context, provider, child) {
         if (provider.isBootstrapping) {
-          return const Scaffold(
+          return Scaffold(
             body: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text('Initializing app...'),
+                  Text(t('Initializing app...')),
                 ],
               ),
             ),
@@ -78,13 +79,13 @@ class _AuthScreen extends StatelessWidget {
           children: [
             const Icon(Icons.directions_car, size: 100, color: const Color(0xFFFF7A00)),
             const SizedBox(height: 20),
-            const Text(
-              'Car Maintenance Tracker',
+            Text(
+              t('Car Maintenance Tracker'),
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Track your vehicle maintenance and kilometers',
+            Text(
+              t('Track your vehicle maintenance and kilometers'),
               style: TextStyle(fontSize: 16, color: Colors.grey),
             ),
             const SizedBox(height: 40),
@@ -106,7 +107,7 @@ class _AuthScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     TextButton(
                       onPressed: onDismissError,
-                      child: const Text('Dismiss'),
+                      child: Text(t('Dismiss')),
                     ),
                   ],
                 ),
@@ -116,12 +117,12 @@ class _AuthScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: isLoading ? null : onGetStarted,
               child: isLoading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Get Started'),
+                  : Text(t('Get Started')),
             ),
           ],
         ),
@@ -150,8 +151,8 @@ class _AppErrorScreen extends StatelessWidget {
             children: [
               const Icon(Icons.error_outline, size: 100, color: Colors.red),
               const SizedBox(height: 20),
-              const Text(
-                'Something went wrong',
+              Text(
+                t('Something went wrong'),
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
@@ -163,7 +164,7 @@ class _AppErrorScreen extends StatelessWidget {
               const SizedBox(height: 40),
               ElevatedButton(
                 onPressed: onRetry,
-                child: const Text('Retry'),
+                child: Text(t('Retry')),
               ),
             ],
           ),
