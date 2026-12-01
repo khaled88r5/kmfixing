@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import '../models/vehicle.dart';
 import '../providers/app_provider.dart';
@@ -97,8 +98,8 @@ class VehicleCard extends StatelessWidget {
                           color: scheme.primary,
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: const Text(
-                          'Active',
+                        child: Text(
+                          t('Active'),
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
@@ -109,10 +110,10 @@ class VehicleCard extends StatelessWidget {
                     if (onDelete != null)
                       PopupMenuButton<String>(
                         onSelected: (_) => onDelete!(),
-                        itemBuilder: (_) => const [
+                        itemBuilder: (_) => [
                           PopupMenuItem(
                             value: 'delete',
-                            child: Text('Delete vehicle'),
+                            child: Text(t('Delete vehicle')),
                           ),
                         ],
                       ),
