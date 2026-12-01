@@ -3,25 +3,56 @@ import 'package:flutter/material.dart';
 class WelcomeHeader extends StatelessWidget {
   const WelcomeHeader({super.key});
 
+  Widget _point(IconData icon, String text) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFF7A00).withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(icon, size: 20, color: const Color(0xFFFF7A00)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
+          ],
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(height: 40),
-        Icon(Icons.directions_car, size: 80, color: const Color(0xFFFF7A00)),
-        SizedBox(height: 24),
-        Text(
-          'Welcome to Car Maintenance Tracker!',
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-          textAlign: TextAlign.center,
+        const SizedBox(height: 24),
+        Container(
+          width: 72,
+          height: 72,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFF7A00),
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: const Icon(Icons.directions_car_filled,
+              size: 40, color: Colors.black),
         ),
-        SizedBox(height: 12),
-        Text(
-          'Let\'s set up your first vehicle to get started',
+        const SizedBox(height: 20),
+        const Text(
+          'KM Fixing',
+          style: TextStyle(fontSize: 32, fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 6),
+        const Text(
+          'Track every trip and never miss a service.',
           style: TextStyle(fontSize: 16, color: Colors.grey),
-          textAlign: TextAlign.center,
         ),
-        SizedBox(height: 40),
+        const SizedBox(height: 20),
+        _point(Icons.route, 'Trips are recorded automatically'),
+        _point(Icons.build_circle_outlined, 'Service reminders by km, in EGP'),
+        _point(Icons.directions_car, 'Add your car to get started'),
+        const SizedBox(height: 24),
       ],
     );
   }
@@ -62,7 +93,6 @@ class WelcomeFormFields extends StatelessWidget {
           value: selectedMake,
           decoration: const InputDecoration(
             labelText: 'Car Make',
-            border: OutlineInputBorder(),
             prefixIcon: Icon(Icons.directions_car),
           ),
           items: isLoadingMakes
@@ -91,7 +121,6 @@ class WelcomeFormFields extends StatelessWidget {
           value: selectedModel,
           decoration: const InputDecoration(
             labelText: 'Car Model',
-            border: OutlineInputBorder(),
             prefixIcon: Icon(Icons.car_rental),
           ),
           items: isLoadingModels
@@ -120,7 +149,6 @@ class WelcomeFormFields extends StatelessWidget {
           controller: yearController,
           decoration: const InputDecoration(
             labelText: 'Year',
-            border: OutlineInputBorder(),
             prefixIcon: Icon(Icons.calendar_today),
             hintText: 'e.g., 2020',
           ),
@@ -143,7 +171,6 @@ class WelcomeFormFields extends StatelessWidget {
           controller: kilometersController,
           decoration: const InputDecoration(
             labelText: 'Current Kilometers',
-            border: OutlineInputBorder(),
             prefixIcon: Icon(Icons.speed),
             hintText: 'e.g., 50000',
           ),
