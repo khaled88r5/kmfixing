@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 
 class WelcomeHeader extends StatelessWidget {
   const WelcomeHeader({super.key});
@@ -39,19 +40,19 @@ class WelcomeHeader extends StatelessWidget {
               size: 40, color: Colors.black),
         ),
         const SizedBox(height: 20),
-        const Text(
-          'KM Fixing',
+        Text(
+          t('KM Fixing'),
           style: TextStyle(fontSize: 32, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 6),
-        const Text(
-          'Track every trip and never miss a service.',
+        Text(
+          t('Track every trip and never miss a service.'),
           style: TextStyle(fontSize: 16, color: Colors.grey),
         ),
         const SizedBox(height: 20),
-        _point(Icons.route, 'Trips are recorded automatically'),
-        _point(Icons.build_circle_outlined, 'Service reminders by km, in EGP'),
-        _point(Icons.directions_car, 'Add your car to get started'),
+        _point(Icons.route, t('Trips are recorded automatically')),
+        _point(Icons.build_circle_outlined, t('Service reminders by km, in EGP')),
+        _point(Icons.directions_car, t('Add your car to get started')),
         const SizedBox(height: 24),
       ],
     );
@@ -91,15 +92,15 @@ class WelcomeFormFields extends StatelessWidget {
       children: [
         DropdownButtonFormField<String>(
           value: selectedMake,
-          decoration: const InputDecoration(
-            labelText: 'Car Make',
+          decoration: InputDecoration(
+            labelText: t('Car Make'),
             prefixIcon: Icon(Icons.directions_car),
           ),
           items: isLoadingMakes
               ? [
-                  const DropdownMenuItem(
+                  DropdownMenuItem(
                     value: null,
-                    child: Text('Loading...'),
+                    child: Text(t('Loading...')),
                   ),
                 ]
               : makes.map((make) {
@@ -119,15 +120,15 @@ class WelcomeFormFields extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<String>(
           value: selectedModel,
-          decoration: const InputDecoration(
-            labelText: 'Car Model',
+          decoration: InputDecoration(
+            labelText: t('Car Model'),
             prefixIcon: Icon(Icons.car_rental),
           ),
           items: isLoadingModels
               ? [
-                  const DropdownMenuItem(
+                  DropdownMenuItem(
                     value: null,
-                    child: Text('Loading...'),
+                    child: Text(t('Loading...')),
                   ),
                 ]
               : models.map((model) {
@@ -147,8 +148,8 @@ class WelcomeFormFields extends StatelessWidget {
         const SizedBox(height: 16),
         TextFormField(
           controller: yearController,
-          decoration: const InputDecoration(
-            labelText: 'Year',
+          decoration: InputDecoration(
+            labelText: t('Year'),
             prefixIcon: Icon(Icons.calendar_today),
             hintText: 'e.g., 2020',
           ),
@@ -169,8 +170,8 @@ class WelcomeFormFields extends StatelessWidget {
         const SizedBox(height: 16),
         TextFormField(
           controller: kilometersController,
-          decoration: const InputDecoration(
-            labelText: 'Current Kilometers',
+          decoration: InputDecoration(
+            labelText: t('Current Kilometers'),
             prefixIcon: Icon(Icons.speed),
             hintText: 'e.g., 50000',
           ),
