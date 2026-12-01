@@ -41,6 +41,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ? '$s sec'
       : (s % 60 == 0 ? '${s ~/ 60} min' : '${s ~/ 60} min ${s % 60} sec');
 
+  Widget _section(ThemeData theme, IconData icon, String text) => Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 8),
+        child: Row(
+          children: [
+            Icon(icon, size: 16, color: theme.colorScheme.primary),
+            const SizedBox(width: 8),
+            Text(
+              text,
+              style: TextStyle(
+                fontSize: 12,
+                letterSpacing: 1.4,
+                fontWeight: FontWeight.w700,
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
+              ),
+            ),
+          ],
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -51,6 +70,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                _section(theme, Icons.gps_fixed, 'GPS & TRIP DETECTION'),
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -89,6 +109,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                _section(theme, Icons.tune, 'UNITS & CURRENCY'),
+                Card(
+                  child: Column(
+                    children: const [
+                      ListTile(
+                        leading: Icon(Icons.straighten),
+                        title: Text('Distance'),
+                        trailing: Text('Kilometers (km)'),
+                      ),
+                      Divider(height: 1),
+                      ListTile(
+                        leading: Icon(Icons.payments_outlined),
+                        title: Text('Currency'),
+                        trailing: Text('Egyptian pound (EGP)'),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 18),
+                _section(theme, Icons.build_circle_outlined, 'SERVICE REMINDERS'),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      'Reminders show when a service reaches its km interval or '
+                      'date. Set the interval when you add or edit a service.',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ),
