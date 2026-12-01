@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 
 import '../services/car_api_service.dart';
 
@@ -23,8 +24,8 @@ class VehicleMakeSection extends StatelessWidget {
       children: [
         DropdownButtonFormField<CarMake>(
           value: selectedMake,
-          decoration: const InputDecoration(
-            labelText: 'Make',
+          decoration: InputDecoration(
+            labelText: t('Make'),
           ),
           items: makes.map((make) {
             return DropdownMenuItem(
@@ -43,8 +44,8 @@ class VehicleMakeSection extends StatelessWidget {
         const SizedBox(height: 16),
         TextFormField(
           controller: makeController,
-          decoration: const InputDecoration(
-            labelText: 'Make (if not in list)',
+          decoration: InputDecoration(
+            labelText: t('Make (if not in list)'),
           ),
         ),
       ],
@@ -76,8 +77,8 @@ class VehicleModelSection extends StatelessWidget {
         if (selectedMake != null) ...[
           DropdownButtonFormField<CarModel>(
             value: selectedModel,
-            decoration: const InputDecoration(
-              labelText: 'Model',
+            decoration: InputDecoration(
+              labelText: t('Model'),
               ),
             items: models.map((model) {
               return DropdownMenuItem(
@@ -97,8 +98,8 @@ class VehicleModelSection extends StatelessWidget {
         ],
         TextFormField(
           controller: modelController,
-          decoration: const InputDecoration(
-            labelText: 'Model (if not in list)',
+          decoration: InputDecoration(
+            labelText: t('Model (if not in list)'),
           ),
           validator: (value) {
             if (value == null || value.isEmpty) {
@@ -129,8 +130,8 @@ class VehicleDetailsSection extends StatelessWidget {
       children: [
         TextFormField(
           controller: yearController,
-          decoration: const InputDecoration(
-            labelText: 'Year',
+          decoration: InputDecoration(
+            labelText: t('Year'),
           ),
           keyboardType: TextInputType.number,
           validator: (value) {
@@ -149,8 +150,8 @@ class VehicleDetailsSection extends StatelessWidget {
         const SizedBox(height: 16),
         TextFormField(
           controller: kilometersController,
-          decoration: const InputDecoration(
-            labelText: 'Current Kilometers',
+          decoration: InputDecoration(
+            labelText: t('Current Kilometers'),
           ),
           keyboardType: TextInputType.number,
           validator: (value) {
