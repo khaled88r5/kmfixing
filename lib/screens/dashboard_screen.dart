@@ -7,6 +7,7 @@ import '../providers/app_provider.dart';
 import '../services/location_service.dart';
 import '../services/wake_lock_service.dart';
 import 'add_maintenance_screen.dart';
+import 'maintenance_screen.dart';
 import 'dashboard/dashboard_dialogs.dart';
 import 'dashboard/dashboard_redesign.dart';
 import 'dashboard/dashboard_sections.dart';
@@ -214,7 +215,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         onViewAll: () => Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const AddMaintenanceScreen(),
+                            builder: (context) => Scaffold(
+                              appBar: AppBar(title: const Text('Service schedule')),
+                              body: const MaintenanceScreen(),
+                            ),
                           ),
                         ),
                       ),
