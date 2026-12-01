@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:location/location.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/trip.dart';
-import 'background_location_service_v2.dart';
 import 'wake_lock_service.dart';
 
 class LocationService {
@@ -14,9 +13,23 @@ class LocationService {
   // Location instance
   final Location _location = Location();
 
-  // Background location service
-  final BackgroundLocationServiceV2 _backgroundService =
-      BackgroundLocationServiceV2();
+  // Live location updates for the UI (speed gauge) so the app uses ONE stream.
+  final StreamController<LocationData> _updates =
+      StreamController<LocationData>.broadcast();
+  Stream<LocationData> get locationUpdates => _updates.stream;
+  bool _backgroundModeOn = false;
+
+  // Keeps GPS alive with the screen off: on Android the location package runs
+  // a foreground service (with a notification) while this is on.
+  Future<void> _setBackgroundMode(bool on) async {
+    if (_backgroundModeOn == on) return;
+    try {
+      final ok = await _location.enableBackgroundMode(enable: on);
+      _backgroundModeOn = on && ok;
+    } catch (_) {
+      // Not supported on this platform (web); ignore.
+    }
+  }
 
   final WakeLockService _wakeLockService = WakeLockService();
 
@@ -197,10 +210,7 @@ class LocationService {
       if (_isMonitoring &&
           _currentVehicleId != null &&
           _currentUserId != null) {
-        await _backgroundService.startService(
-          _currentVehicleId!,
-          _currentUserId!,
-        );
+        await _setBackgroundMode(true);
       }
 
       return true;
@@ -213,7 +223,7 @@ class LocationService {
   Future<bool> disableBackgroundTracking() async {
     try {
       _isBackgroundTrackingEnabled = false;
-      await _backgroundService.stopService();
+      await _setBackgroundMode(false);
 
       return true;
     } catch (e) {
@@ -223,6 +233,7 @@ class LocationService {
 
   // Handle location changes
   void _onLocationChanged(LocationData locationData) {
+    if (!_updates.isClosed) _updates.add(locationData);
     try {
       _lastLocationData = locationData;
 
@@ -594,10 +605,7 @@ class LocationService {
 
       // Start background tracking if enabled
       if (_isBackgroundTrackingEnabled) {
-        await _backgroundService.startService(
-          _currentVehicleId!,
-          _currentUserId!,
-        );
+        await _setBackgroundMode(true);
       }
     } catch (e) {
       // Error handling without print statements
@@ -654,6 +662,6 @@ class LocationService {
     _tripUpdateController.close();
     _speedUpdateController.close();
     _motionDetectionController.close();
-    _backgroundService.dispose();
+    _setBackgroundMode(false);
   }
 }
