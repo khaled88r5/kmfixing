@@ -178,135 +178,52 @@ class TrackingSectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tracking = provider.isTracking;
+    const orange = Color(0xFFFF7A00);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Trip Tracking',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            SizedBox(
+              width: double.infinity,
+              height: 56,
+              child: FilledButton.icon(
+                onPressed: () =>
+                    tracking ? provider.stopTracking() : provider.startTracking(),
+                icon: Icon(tracking ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 28),
+                label: Text(
+                  tracking ? 'Stop trip' : 'Start trip',
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                 ),
-                TrackingButton(
-                  isTracking: provider.isTracking,
-                  onStart: () => provider.startTracking(),
-                  onStop: () => provider.stopTracking(),
+                style: FilledButton.styleFrom(
+                  backgroundColor: tracking ? const Color(0xFFEF4444) : orange,
+                  foregroundColor: tracking ? Colors.white : Colors.black,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Icon(
+                  provider.isMonitoring ? Icons.gps_fixed : Icons.gps_off,
+                  size: 16,
+                  color: provider.isMonitoring ? const Color(0xFF22C55E) : Colors.grey,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    provider.isMonitoring
+                        ? 'Auto-detect on. A trip starts when you move and ends when you stop.'
+                        : 'Select a vehicle to start monitoring',
+                    style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+                  ),
                 ),
               ],
-            ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: provider.isMonitoring
-                    ? Colors.green.withOpacity(0.1)
-                    : Colors.grey.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: provider.isMonitoring
-                      ? Colors.green.withOpacity(0.3)
-                      : Colors.grey.withOpacity(0.3),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    provider.isMonitoring ? Icons.gps_fixed : Icons.gps_off,
-                    color: provider.isMonitoring ? Colors.green : Colors.grey,
-                    size: 20,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          provider.isMonitoring
-                              ? 'Speed Monitoring Active'
-                              : 'Speed Monitoring Inactive',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: provider.isMonitoring
-                                ? Colors.green[700]
-                                : Colors.grey[700],
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          provider.isMonitoring
-                              ? 'A trip starts when you move and ends when you stop (set the stop time in Settings)'
-                              : 'Select a vehicle to start monitoring',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey[600],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: isWakeLockEnabled
-                    ? const Color(0xFFFF7A00).withOpacity(0.1)
-                    : Colors.grey.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: isWakeLockEnabled
-                      ? const Color(0xFFFF7A00).withOpacity(0.3)
-                      : Colors.grey.withOpacity(0.3),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    isWakeLockEnabled
-                        ? Icons.battery_charging_full
-                        : Icons.battery_std,
-                    color: isWakeLockEnabled ? const Color(0xFFFF7A00) : Colors.grey,
-                    size: 20,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          isWakeLockEnabled
-                              ? 'Device Kept Awake'
-                              : 'Device Sleep Enabled',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: isWakeLockEnabled
-                                ? const Color(0xFFFF7A00)
-                                : Colors.grey[700],
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          isWakeLockEnabled
-                              ? 'Screen will stay on during tracking'
-                              : 'Screen will turn off normally',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey[600],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
             ),
             if (provider.isMotionDetectionInCooldown) ...[
               const SizedBox(height: 16),
