@@ -25,7 +25,6 @@ class VehicleMakeSection extends StatelessWidget {
           value: selectedMake,
           decoration: const InputDecoration(
             labelText: 'Make',
-            border: OutlineInputBorder(),
           ),
           items: makes.map((make) {
             return DropdownMenuItem(
@@ -46,7 +45,6 @@ class VehicleMakeSection extends StatelessWidget {
           controller: makeController,
           decoration: const InputDecoration(
             labelText: 'Make (if not in list)',
-            border: OutlineInputBorder(),
           ),
         ),
       ],
@@ -80,8 +78,7 @@ class VehicleModelSection extends StatelessWidget {
             value: selectedModel,
             decoration: const InputDecoration(
               labelText: 'Model',
-              border: OutlineInputBorder(),
-            ),
+              ),
             items: models.map((model) {
               return DropdownMenuItem(
                 value: model,
@@ -102,7 +99,6 @@ class VehicleModelSection extends StatelessWidget {
           controller: modelController,
           decoration: const InputDecoration(
             labelText: 'Model (if not in list)',
-            border: OutlineInputBorder(),
           ),
           validator: (value) {
             if (value == null || value.isEmpty) {
@@ -135,7 +131,6 @@ class VehicleDetailsSection extends StatelessWidget {
           controller: yearController,
           decoration: const InputDecoration(
             labelText: 'Year',
-            border: OutlineInputBorder(),
           ),
           keyboardType: TextInputType.number,
           validator: (value) {
@@ -156,7 +151,6 @@ class VehicleDetailsSection extends StatelessWidget {
           controller: kilometersController,
           decoration: const InputDecoration(
             labelText: 'Current Kilometers',
-            border: OutlineInputBorder(),
           ),
           keyboardType: TextInputType.number,
           validator: (value) {
