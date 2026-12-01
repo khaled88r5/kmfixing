@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import 'package:location/location.dart';
+import '../services/location_service.dart';
 import 'dart:async';
 
 class SpeedMeter extends StatefulWidget {
@@ -14,7 +16,6 @@ class _SpeedMeterState extends State<SpeedMeter> {
   StreamSubscription<LocationData>? _locationSubscription;
   bool _isListening = false;
   String? _errorMessage;
-  Location location = Location();
 
   @override
   void initState() {
@@ -24,61 +25,39 @@ class _SpeedMeterState extends State<SpeedMeter> {
 
   @override
   void dispose() {
-    _stopLocationUpdates();
+    _locationSubscription?.cancel();
     super.dispose();
   }
 
   Future<void> _initLocationListener() async {
     try {
-      // Check if location service is enabled
-      bool serviceEnabled = await location.serviceEnabled();
-      if (!serviceEnabled) {
-        serviceEnabled = await location.requestService();
-        if (!serviceEnabled) {
-          setState(() {
-            _errorMessage = 'Location services are disabled';
-          });
-          return;
-        }
+      final service = LocationService();
+      // One shared GPS stream: make sure it is running, then listen to it.
+      final ok = await service.initialize();
+      if (!ok) {
+        if (!mounted) return;
+        setState(() {
+          _errorMessage = 'Location is off or permission was denied';
+        });
+        return;
       }
-
-      // Check location permission
-      PermissionStatus permissionGranted = await location.hasPermission();
-      if (permissionGranted == PermissionStatus.denied) {
-        permissionGranted = await location.requestPermission();
-        if (permissionGranted != PermissionStatus.granted) {
-          setState(() {
-            _errorMessage = 'Location permissions are denied';
-          });
-          return;
-        }
-      }
-
-      // Configure location settings for optimal speed tracking
-      location.changeSettings(
-        accuracy: LocationAccuracy.high,
-        interval: 1000, // 1 second interval for fast updates
-        distanceFilter: 1, // Update every 1 meter
-      );
-
-      // Start listening to location changes
-      _locationSubscription = location.onLocationChanged.listen(
-        (LocationData currentLocation) {
-          _updateSpeed(currentLocation);
-        },
+      _locationSubscription = service.locationUpdates.listen(
+        _updateSpeed,
         onError: (error) {
+          if (!mounted) return;
           setState(() {
             _errorMessage = 'Error getting location: $error';
             _isListening = false;
           });
         },
       );
-
+      if (!mounted) return;
       setState(() {
         _isListening = true;
         _errorMessage = null;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = 'Error initializing location: $e';
       });
@@ -194,7 +173,7 @@ class _SpeedMeterState extends State<SpeedMeter> {
                       ),
                     ),
                     Text(
-                      'KM/H',
+                      t('KM/H'),
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
