@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../l10n/l10n.dart';
 
 import '../../models/trip.dart';
 import '../../models/vehicle.dart';
@@ -36,7 +37,7 @@ class DashboardHeaderControls extends StatelessWidget {
           ElevatedButton.icon(
             onPressed: onGpsTest,
             icon: const Icon(Icons.gps_fixed),
-            label: const Text('Test GPS Location'),
+            label: Text(t('Test GPS Location')),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green,
               foregroundColor: Colors.white,
@@ -50,7 +51,7 @@ class DashboardHeaderControls extends StatelessWidget {
           ElevatedButton.icon(
             onPressed: onTestNotification,
             icon: const Icon(Icons.notifications),
-            label: const Text('Test Notification'),
+            label: Text(t('Test Notification')),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFFF7A00),
               foregroundColor: Colors.white,
@@ -119,7 +120,7 @@ class VehicleSelectionCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'CURRENT VEHICLE',
+                    t('CURRENT VEHICLE'),
                     style: TextStyle(
                       fontSize: 11,
                       letterSpacing: 1.5,
@@ -147,7 +148,7 @@ class VehicleSelectionCard extends StatelessWidget {
             ),
             if (provider.vehicles.length > 1)
               PopupMenuButton<Vehicle>(
-                tooltip: 'Switch vehicle',
+                tooltip: t('Switch vehicle'),
                 icon: Icon(Icons.swap_horiz, color: scheme.primary),
                 onSelected: provider.selectVehicle,
                 itemBuilder: (context) => provider.vehicles
@@ -194,7 +195,7 @@ class TrackingSectionCard extends StatelessWidget {
                     tracking ? provider.stopTracking() : provider.startTracking(),
                 icon: Icon(tracking ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 28),
                 label: Text(
-                  tracking ? 'Stop trip' : 'Start trip',
+                  tracking ? t('Stop trip') : t('Start trip'),
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                 ),
                 style: FilledButton.styleFrom(
@@ -218,8 +219,8 @@ class TrackingSectionCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     provider.isMonitoring
-                        ? 'Auto-detect on. A trip starts when you move and ends when you stop.'
-                        : 'Select a vehicle to start monitoring',
+                        ? t('Auto-detect on. A trip starts when you move and ends when you stop.')
+                        : t('Select a vehicle to start monitoring'),
                     style: TextStyle(fontSize: 12, color: Colors.grey[500]),
                   ),
                 ),
@@ -243,7 +244,7 @@ class TrackingSectionCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Motion Detection Paused',
+                            t('Motion Detection Paused'),
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
@@ -302,8 +303,8 @@ class QuickStatsCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Quick Stats',
+            Text(
+              t('Quick Stats'),
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
@@ -311,28 +312,28 @@ class QuickStatsCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: _StatItem(
-                    label: 'Current KM',
+                    label: t('Current KM'),
                     value: '${calculatedCurrentKm.toStringAsFixed(1)} km',
                     icon: Icons.speed,
                   ),
                 ),
                 Expanded(
                   child: _StatItem(
-                    label: 'Total Trips',
+                    label: t('Total Trips'),
                     value: totalTrips.toString(),
                     icon: Icons.route,
                   ),
                 ),
                 Expanded(
                   child: _StatItem(
-                    label: 'Total Distance',
+                    label: t('Total Distance'),
                     value: '${totalDistance.toStringAsFixed(1)} km',
                     icon: Icons.straighten,
                   ),
                 ),
                 Expanded(
                   child: _StatItem(
-                    label: 'Maintenance',
+                    label: t('Maintenance'),
                     value: totalMaintenance.toString(),
                     icon: Icons.build,
                   ),
@@ -371,7 +372,7 @@ class TripInfoCard extends StatelessWidget {
               const Icon(Icons.route, color: Colors.green, size: 20),
               const SizedBox(width: 8),
               Text(
-                'Active Trip',
+                t('Active Trip'),
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -385,7 +386,7 @@ class TripInfoCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _TripInfoItem(
-                  label: 'Distance',
+                  label: t('Distance'),
                   value: trip.formattedDistance,
                   icon: Icons.straighten,
                   color: const Color(0xFFFF7A00),
@@ -393,7 +394,7 @@ class TripInfoCard extends StatelessWidget {
               ),
               Expanded(
                 child: _TripInfoItem(
-                  label: 'Duration',
+                  label: t('Duration'),
                   value: trip.formattedDuration,
                   icon: Icons.timer,
                   color: Colors.orange,
@@ -406,7 +407,7 @@ class TripInfoCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _TripInfoItem(
-                  label: 'Avg Speed',
+                  label: t('Avg Speed'),
                   value: '${trip.averageSpeed.toStringAsFixed(1)} km/h',
                   icon: Icons.speed,
                   color: Colors.purple,
@@ -414,7 +415,7 @@ class TripInfoCard extends StatelessWidget {
               ),
               Expanded(
                 child: _TripInfoItem(
-                  label: 'Max Speed',
+                  label: t('Max Speed'),
                   value: '${trip.maxSpeed.toStringAsFixed(1)} km/h',
                   icon: Icons.trending_up,
                   color: Colors.red,
@@ -441,8 +442,8 @@ class RecentTripsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Recent Trips',
+        Text(
+          t('Recent Trips'),
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
