@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 
 import '../services/location_service.dart';
 
@@ -37,9 +38,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await _location.setStopAfterSeconds(seconds);
   }
 
-  String _label(int s) => s < 60
-      ? '$s sec'
-      : (s % 60 == 0 ? '${s ~/ 60} min' : '${s ~/ 60} min ${s % 60} sec');
+  String _label(int s) {
+    final sec = isArabic ? 'ث' : 'sec';
+    final min = isArabic ? 'د' : 'min';
+    return s < 60
+        ? '$s $sec'
+        : (s % 60 == 0 ? '${s ~/ 60} $min' : '${s ~/ 60} $min ${s % 60} $sec');
+  }
 
   Widget _section(ThemeData theme, IconData icon, String text) => Padding(
         padding: const EdgeInsets.only(left: 4, bottom: 8),
@@ -64,13 +69,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(t('Settings'))),
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                _section(theme, Icons.gps_fixed, 'GPS & TRIP DETECTION'),
+                _section(theme, Icons.language, t('LANGUAGE')),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        ChoiceChip(
+                          label: const Text('English'),
+                          selected: !isArabic,
+                          onSelected: (_) => setAppLanguage('en'),
+                        ),
+                        ChoiceChip(
+                          label: const Text('العربية'),
+                          selected: isArabic,
+                          onSelected: (_) => setAppLanguage('ar'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                _section(theme, Icons.gps_fixed, t('GPS & TRIP DETECTION')),
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -78,7 +105,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'End trip after stopping for',
+                          t('End trip after stopping for'),
                           style: theme.textTheme.titleMedium,
                         ),
                         const SizedBox(height: 6),
@@ -113,26 +140,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                _section(theme, Icons.tune, 'UNITS & CURRENCY'),
+                _section(theme, Icons.tune, t('UNITS & CURRENCY')),
                 Card(
                   child: Column(
-                    children: const [
+                    children: [
                       ListTile(
                         leading: Icon(Icons.straighten),
-                        title: Text('Distance'),
-                        trailing: Text('Kilometers (km)'),
+                        title: Text(t('Distance')),
+                        trailing: Text(t('Kilometers (km)')),
                       ),
                       Divider(height: 1),
                       ListTile(
                         leading: Icon(Icons.payments_outlined),
-                        title: Text('Currency'),
-                        trailing: Text('Egyptian pound (EGP)'),
+                        title: Text(t('Currency')),
+                        trailing: Text(t('Egyptian pound (EGP)')),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 18),
-                _section(theme, Icons.build_circle_outlined, 'SERVICE REMINDERS'),
+                _section(theme, Icons.build_circle_outlined, t('SERVICE REMINDERS')),
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
