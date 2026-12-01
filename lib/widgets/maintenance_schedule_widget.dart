@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import '../models/maintenance_event.dart';
 import '../services/maintenance_service.dart';
 
@@ -15,12 +16,12 @@ class MaintenanceScheduleWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (maintenanceEvents.isEmpty) {
-      return const Card(
+      return Card(
         child: Padding(
           padding: EdgeInsets.all(16),
           child: Center(
             child: Text(
-              'No maintenance scheduled',
+              t('No maintenance scheduled'),
               style: TextStyle(color: Colors.grey),
             ),
           ),
@@ -51,8 +52,8 @@ class MaintenanceScheduleWidget extends StatelessWidget {
                 children: [
                   const Icon(Icons.schedule, color: const Color(0xFFFF7A00)),
                   const SizedBox(width: 8),
-                  const Text(
-                    'Maintenance Schedule',
+                  Text(
+                    t('Maintenance Schedule'),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const Spacer(),
