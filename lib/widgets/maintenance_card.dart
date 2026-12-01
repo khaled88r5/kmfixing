@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import '../models/maintenance_event.dart';
 import '../models/maintenance_type.dart';
 
@@ -105,7 +106,7 @@ class MaintenanceCard extends StatelessWidget {
               const Divider(),
               const SizedBox(height: 8),
               Text(
-                'Maintenance Reminders',
+                t('Maintenance Reminders'),
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -126,8 +127,8 @@ class MaintenanceCard extends StatelessWidget {
                     if (onResetKm != null)
                       TextButton(
                         onPressed: onResetKm,
-                        child: const Text(
-                          'Reset KM',
+                        child: Text(
+                          t('Reset KM'),
                           style: TextStyle(fontSize: 12),
                         ),
                       ),
@@ -158,8 +159,8 @@ class MaintenanceCard extends StatelessWidget {
                     if (onResetDate != null)
                       TextButton(
                         onPressed: onResetDate,
-                        child: const Text(
-                          'Reset Date',
+                        child: Text(
+                          t('Reset Date'),
                           style: TextStyle(fontSize: 12),
                         ),
                       ),
