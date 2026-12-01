@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/app_provider.dart';
@@ -31,6 +33,7 @@ class _AppBootstrapState extends State<AppBootstrap>
   @override
   void initState() {
     super.initState();
+    loadAppLanguage();
     WidgetsBinding.instance.addObserver(this);
     widget.wakeLockService.enableForAppActive();
   }
@@ -80,7 +83,21 @@ class _AppBootstrapState extends State<AppBootstrap>
   }
 
   Widget _buildAppShell({required Widget home}) {
+    return ValueListenableBuilder<Locale>(
+      valueListenable: appLocale,
+      builder: (context, locale, _) => _buildMaterialApp(home, locale),
+    );
+  }
+
+  Widget _buildMaterialApp(Widget home, Locale locale) {
     return MaterialApp(
+      locale: locale,
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       navigatorKey: _navigatorKey,
       title: 'Car Maintenance Tracker',
       theme: _buildTheme(Brightness.light),
