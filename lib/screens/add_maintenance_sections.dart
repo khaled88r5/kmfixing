@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 
 class MaintenanceReminderSection extends StatelessWidget {
   final bool kmReminderEnabled;
@@ -27,8 +28,8 @@ class MaintenanceReminderSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          'Maintenance Reminders',
+        Text(
+          t('Maintenance Reminders'),
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
@@ -42,8 +43,8 @@ class MaintenanceReminderSection extends StatelessWidget {
                   children: [
                     const Icon(Icons.straighten, color: const Color(0xFFFF7A00)),
                     const SizedBox(width: 8),
-                    const Text(
-                      'KM-based Reminder',
+                    Text(
+                      t('KM-based Reminder'),
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -60,8 +61,8 @@ class MaintenanceReminderSection extends StatelessWidget {
                   const SizedBox(height: 12),
                   TextFormField(
                     controller: kmReminderController,
-                    decoration: const InputDecoration(
-                      labelText: 'Remind every (km)',
+                    decoration: InputDecoration(
+                      labelText: t('Remind every (km)'),
                       border: OutlineInputBorder(),
                       hintText: 'e.g., 5000',
                     ),
@@ -94,8 +95,8 @@ class MaintenanceReminderSection extends StatelessWidget {
                   children: [
                     const Icon(Icons.calendar_today, color: Colors.green),
                     const SizedBox(width: 8),
-                    const Text(
-                      'Date-based Reminder',
+                    Text(
+                      t('Date-based Reminder'),
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -115,8 +116,8 @@ class MaintenanceReminderSection extends StatelessWidget {
                       Expanded(
                         child: TextFormField(
                           controller: dateReminderController,
-                          decoration: const InputDecoration(
-                            labelText: 'Remind every',
+                          decoration: InputDecoration(
+                            labelText: t('Remind every'),
                             border: OutlineInputBorder(),
                             hintText: 'e.g., 6',
                           ),
@@ -138,22 +139,22 @@ class MaintenanceReminderSection extends StatelessWidget {
                       Expanded(
                         child: DropdownButtonFormField<String>(
                           value: dateReminderUnit,
-                          decoration: const InputDecoration(
-                            labelText: 'Unit',
+                          decoration: InputDecoration(
+                            labelText: t('Unit'),
                             border: OutlineInputBorder(),
                           ),
-                          items: const [
+                          items: [
                             DropdownMenuItem(
                               value: 'day',
-                              child: Text('Day(s)'),
+                              child: Text(t('Day(s)')),
                             ),
                             DropdownMenuItem(
                               value: 'month',
-                              child: Text('Month(s)'),
+                              child: Text(t('Month(s)')),
                             ),
                             DropdownMenuItem(
                               value: 'year',
-                              child: Text('Year(s)'),
+                              child: Text(t('Year(s)')),
                             ),
                           ],
                           onChanged: onDateReminderUnitChanged,
