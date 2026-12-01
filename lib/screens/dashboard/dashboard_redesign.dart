@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/l10n.dart';
 
 import '../../app_bootstrap.dart';
 import '../../models/maintenance_event.dart';
@@ -20,11 +21,11 @@ class WeekStatsRow extends StatelessWidget {
     final m = (secs % 3600) ~/ 60;
     return Row(
       children: [
-        Expanded(child: _Tile(label: 'THIS WEEK', value: '${km.toStringAsFixed(1)} km')),
+        Expanded(child: _Tile(label: t('THIS WEEK'), value: '${km.toStringAsFixed(1)} km')),
         const SizedBox(width: 10),
-        Expanded(child: _Tile(label: 'TRIPS', value: '${week.length}')),
+        Expanded(child: _Tile(label: t('TRIPS'), value: '${week.length}')),
         const SizedBox(width: 10),
-        Expanded(child: _Tile(label: 'DRIVE TIME', value: '${h}h ${m}m')),
+        Expanded(child: _Tile(label: t('DRIVE TIME'), value: '${h}h ${m}m')),
       ],
     );
   }
@@ -91,7 +92,7 @@ class ServiceDueSection extends StatelessWidget {
     final items = events
         .where((e) => e.vehicleId == vehicle?.id &&
              e.kmReminderEnabled && e.kmReminderInterval > 0)
-        .map((e) => _ServiceItem(e, km))
+        .map((e) => ServiceItem(e, km))
         .toList()
       ..sort((a, b) => b.progress.compareTo(a.progress));
     return Column(
@@ -99,13 +100,13 @@ class ServiceDueSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Text(
-                'Next service due',
+                t('Next service due'),
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
               ),
             ),
-            TextButton(onPressed: onViewAll, child: const Text('View all')),
+            TextButton(onPressed: onViewAll, child: Text(t('View all'))),
           ],
         ),
         if (items.isEmpty)
@@ -113,7 +114,7 @@ class ServiceDueSection extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Text(
-                'No km reminders yet. Add a service with a reminder to see it here.',
+                t('No km reminders yet. Add a service with a reminder to see it here.'),
                 style: TextStyle(
                   color: Theme.of(context)
                       .colorScheme
@@ -124,16 +125,16 @@ class ServiceDueSection extends StatelessWidget {
             ),
           )
         else
-          ...items.take(3).map((i) => _ServiceCard(item: i)),
+          ...items.take(3).map((i) => ServiceCard(item: i)),
       ],
     );
   }
 }
 
-class _ServiceItem {
+class ServiceItem {
   final MaintenanceEvent event;
   final double currentKm;
-  _ServiceItem(this.event, this.currentKm);
+  ServiceItem(this.event, this.currentKm);
 
   double get target => event.getNextKmMaintenance(currentKm);
   double get remaining => target - currentKm;
@@ -152,9 +153,10 @@ class _ServiceItem {
           : KmColors.ok);
 }
 
-class _ServiceCard extends StatelessWidget {
-  final _ServiceItem item;
-  const _ServiceCard({required this.item});
+class ServiceCard extends StatelessWidget {
+  final ServiceItem item;
+  final Widget? trailing;
+  const ServiceCard({super.key, required this.item, this.trailing});
 
   @override
   Widget build(BuildContext context) {
@@ -197,7 +199,7 @@ class _ServiceCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    item.status,
+                    t(item.status),
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -205,6 +207,7 @@ class _ServiceCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (trailing != null) trailing!,
               ],
             ),
             const SizedBox(height: 12),
@@ -224,7 +227,7 @@ class _ServiceCard extends StatelessWidget {
                   child: Text(
                     rem <= 0
                         ? '${(-rem).toStringAsFixed(0)} km over'
-                        : '${rem.toStringAsFixed(0)} km left',
+                        : isArabic ? '${rem.toStringAsFixed(0)} كم متبقي' : '${rem.toStringAsFixed(0)} km left',
                     style: TextStyle(
                       fontSize: 12,
                       color: scheme.onSurface.withValues(alpha: 0.65),
