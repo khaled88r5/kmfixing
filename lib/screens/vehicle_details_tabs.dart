@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 
 import '../models/vehicle.dart';
 import '../providers/app_provider.dart';
@@ -89,14 +90,14 @@ class VehicleOverviewTab extends StatelessWidget {
                     children: [
                       Expanded(
                         child: _InfoItem(
-                          label: 'Year',
+                          label: t('Year'),
                           value: vehicle.year.toString(),
                           icon: Icons.calendar_today,
                         ),
                       ),
                       Expanded(
                         child: _InfoItem(
-                          label: 'Last Maintenance',
+                          label: t('Last Maintenance'),
                           value: _formatDate(vehicle.lastMaintenanceDate),
                           icon: Icons.build,
                         ),
@@ -152,14 +153,14 @@ class VehicleOverviewTab extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 24),
-          const Text(
-            'Recent Activity',
+          Text(
+            t('Recent Activity'),
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           if (trips.isNotEmpty) ...[
-            const Text(
-              'Recent Trips',
+            Text(
+              t('Recent Trips'),
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
@@ -167,8 +168,8 @@ class VehicleOverviewTab extends StatelessWidget {
           ],
           if (maintenanceEvents.isNotEmpty) ...[
             const SizedBox(height: 16),
-            const Text(
-              'Recent Maintenance',
+            Text(
+              t('Recent Maintenance'),
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
@@ -202,7 +203,7 @@ class VehicleTripsTab extends StatelessWidget {
         .toList();
 
     if (trips.isEmpty) {
-      return const Center(child: Text('No trips recorded for this vehicle'));
+      return Center(child: Text(t('No trips recorded for this vehicle')));
     }
 
     return ListView.builder(
@@ -237,8 +238,8 @@ class VehicleMaintenanceTab extends StatelessWidget {
     final calculatedCurrentKm = vehicle.calculateCurrentKilometers(trips);
 
     if (maintenanceEvents.isEmpty) {
-      return const Center(
-        child: Text('No maintenance events recorded for this vehicle'),
+      return Center(
+        child: Text(t('No maintenance events recorded for this vehicle')),
       );
     }
 
