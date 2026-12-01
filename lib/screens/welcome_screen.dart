@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
 import '../models/vehicle.dart';
@@ -177,13 +178,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                   child: _isSubmitting
-                      ? const SizedBox(
+                      ? SizedBox(
                           height: 20,
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text(
-                          'Get Started',
+                      : Text(
+                          t('Get Started'),
                           style: TextStyle(fontSize: 18),
                         ),
                 ),
@@ -195,7 +196,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   onPressed: () {
                     Navigator.of(context).pushReplacementNamed('/main');
                   },
-                  child: const Text('Skip for now'),
+                  child: Text(t('Skip for now')),
                 ),
               ],
             ),
