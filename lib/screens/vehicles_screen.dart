@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
 import '../models/vehicle.dart';
@@ -22,8 +23,8 @@ class VehiclesScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Garage',
+                    Text(
+                      t('Garage'),
                       style:
                           TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
                     ),
@@ -67,21 +68,21 @@ class VehiclesScreen extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Delete Vehicle'),
+          title: Text(t('Delete Vehicle')),
           content: Text(
             'Are you sure you want to delete "${vehicle.displayName}"? This will also delete all associated trips and maintenance events.',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
+              child: Text(t('Cancel')),
             ),
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
                 provider.deleteVehicle(vehicle.id);
               },
-              child: const Text('Delete', style: TextStyle(color: Colors.red)),
+              child: Text(t('Delete'), style: TextStyle(color: Colors.red)),
             ),
           ],
         );
