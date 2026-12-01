@@ -171,9 +171,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 const SizedBox(height: 32),
 
                 // Submit Button
-                ElevatedButton(
+                FilledButton(
                   onPressed: _isSubmitting ? null : _submitForm,
-                  style: ElevatedButton.styleFrom(
+                  style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                   child: _isSubmitting
