@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
 import '../models/trip.dart';
 import '../widgets/trip_card.dart';
+import 'dashboard/dashboard_redesign.dart';
 import 'add_trip_screen.dart';
 
 class TripsScreen extends StatelessWidget {
@@ -24,13 +26,13 @@ class TripsScreen extends StatelessWidget {
                     children: [
                       const Icon(Icons.route, size: 64, color: Colors.grey),
                       const SizedBox(height: 16),
-                      const Text(
-                        'No trips recorded yet',
+                      Text(
+                        t('No trips recorded yet'),
                         style: TextStyle(fontSize: 18, color: Colors.grey),
                       ),
                       const SizedBox(height: 8),
-                      const Text(
-                        'Start tracking or add a manual trip',
+                      Text(
+                        t('Start tracking or add a manual trip'),
                         style: TextStyle(fontSize: 14, color: Colors.grey),
                       ),
                       const SizedBox(height: 24),
@@ -42,7 +44,7 @@ class TripsScreen extends StatelessWidget {
                           ),
                         ),
                         icon: const Icon(Icons.add),
-                        label: const Text('Add Manual Trip'),
+                        label: Text(t('Add Manual Trip')),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Theme.of(context).colorScheme.primary,
                           foregroundColor: Colors.white,
@@ -53,7 +55,7 @@ class TripsScreen extends StatelessWidget {
                       ElevatedButton.icon(
                         onPressed: () => provider.addTestTrip(),
                         icon: const Icon(Icons.bug_report),
-                        label: const Text('Add Test Trip'),
+                        label: Text(t('Add Test Trip')),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.orange,
                           foregroundColor: Colors.white,
@@ -65,9 +67,28 @@ class TripsScreen extends StatelessWidget {
                 )
               : ListView.builder(
                   padding: const EdgeInsets.all(16),
-                  itemCount: provider.trips.length,
+                  itemCount: provider.trips.length + 1,
                   itemBuilder: (context, index) {
-                    final trip = provider.trips[index];
+                    if (index == 0) {
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            WeekStatsRow(trips: provider.trips),
+                            const SizedBox(height: 18),
+                            Text(
+                              t('Recent trips'),
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                    final trip = provider.trips[index - 1];
                     return TripCard(
                       trip: trip,
                       onDelete: () =>
@@ -89,21 +110,21 @@ class TripsScreen extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Delete Trip'),
+          title: Text(t('Delete Trip')),
           content: Text(
             'Are you sure you want to delete this trip (${trip.formattedDistance})?',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
+              child: Text(t('Cancel')),
             ),
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
                 provider.deleteTrip(trip.id);
               },
-              child: const Text('Delete', style: TextStyle(color: Colors.red)),
+              child: Text(t('Delete'), style: TextStyle(color: Colors.red)),
             ),
           ],
         );
