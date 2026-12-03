@@ -6,6 +6,18 @@ A Flutter + Firebase Android app for tracking a car's trips and its maintenance 
 
 Personal project. Development has paused. The core flow (add a car, track trips with GPS, log maintenance) is implemented; the UI is basic and the app has no automated tests. It has not been published to the Play Store.
 
+## Preview
+
+Screenshots from the app (an earlier version of the UI).
+
+| Dashboard | Vehicles |
+| --- | --- |
+| <img src="docs/screenshots/dashboard.svg" width="280" alt="Dashboard"> | <img src="docs/screenshots/vehicles.svg" width="280" alt="Vehicles"> |
+
+| Trips | Maintenance |
+| --- | --- |
+| <img src="docs/screenshots/trips.svg" width="280" alt="Trips"> | <img src="docs/screenshots/maintenance.svg" width="280" alt="Maintenance"> |
+
 ## What it does
 
 - **Vehicles:** add and manage several cars (make, model, year, current km). Make and model lists come from the public NHTSA vPIC API, or can be typed manually.
