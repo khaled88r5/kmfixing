@@ -73,9 +73,9 @@ Location permissions (fine, coarse, background) are declared in the Android mani
 
 ## Preview
 
-Screenshots and a short write-up: https://mostaql.com/portfolio/3945701-km-fixing-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%AA%D8%AA%D8%A8%D8%B9-%D8%B1%D8%AD%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%88%D8%B3%D8%AC%D9%84-%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9
-
-<img src="docs/screenshots/dashboard.svg" alt="Dashboard" width="200">
-<img src="docs/screenshots/vehicles.svg" alt="Vehicles" width="200">
-<img src="docs/screenshots/trips.svg" alt="Trips" width="200">
-<img src="docs/screenshots/maintenance.svg" alt="Maintenance" width="200">
+<p align="center">
+  <img src="docs/screenshots/dashboard.svg" alt="Dashboard" width="200">
+  <img src="docs/screenshots/vehicles.svg" alt="Vehicles" width="200">
+  <img src="docs/screenshots/trips.svg" alt="Trips" width="200">
+  <img src="docs/screenshots/maintenance.svg" alt="Maintenance" width="200">
+</p>
